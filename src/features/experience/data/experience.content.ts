@@ -69,7 +69,7 @@ export const experienceContent: Localized<ExperienceContent> = {
       },
       { title: 'Máster en sonido multicanal para cine y TV', place: 'Sonido', period: '' },
       { title: 'Posgrado en sistemas de sonido digital', place: 'Sonido', period: '' },
-      { title: 'HND · Técnico en ingeniería de audio', place: 'Sonido', period: '' },
+      { title: 'CFGS · Técnico en ingeniería de audio', place: 'Sonido', period: '' },
     ],
   },
   en: {
