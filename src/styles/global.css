@@ -1,0 +1,38 @@
+@import 'tailwindcss';
+
+/* Palette from the first portfolio attempt (coolors 0b0b12-070e1c-252f40-2f3a4c-424c5c-33e727) */
+@theme {
+  --color-night: #0b0b12;
+  --color-rich-black: #070e1c;
+  --color-gunmetal: #252f40;
+  --color-charcoal: #2f3a4c;
+  --color-slate-line: #424c5c;
+  --color-phosphor: #33e727;
+  --color-phosphor-soft: #85f17e;
+  --color-ink: #e6ebf2;
+  --color-ink-muted: #9fadc4;
+
+  --font-mono: 'Oxygen Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: 'DM Sans Variable', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-night text-ink font-sans antialiased;
+    min-height: 100dvh;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-phosphor);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
