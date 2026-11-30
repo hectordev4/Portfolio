@@ -83,3 +83,9 @@ export const CheckIcon = (p: IconProps) => (
     <path d="M20 6 9 17l-5-5" />
   </svg>
 );
+
+export const DownloadIcon = (p: IconProps) => (
+  <svg viewBox="0 0 24 24" {...stroke} {...base(p)}>
+    <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
+  </svg>
+);

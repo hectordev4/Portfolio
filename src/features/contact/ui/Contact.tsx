@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useChannelNumber } from '@/core/channels';
 import { useLocalized } from '@/core/i18n';
 import { PROFILE } from '@/shared/data/profile';
+import { CvLink } from '@/shared/ui/CvLink';
 import { Section } from '@/shared/ui/Section';
 import { CheckIcon, CopyIcon, GithubIcon, LinkedinIcon, MailIcon } from '@/shared/ui/icons';
 import { contactContent } from '../data/contact.content';
@@ -30,7 +31,7 @@ export function Contact() {
     <Section id="contact" index={index} kicker={t.kicker} title={t.title} intro={t.intro}>
       <div className="rounded-3xl border border-phosphor/30 bg-rich-black/80 p-5 shadow-[0_0_60px_-20px_rgb(51_231_39/0.35)] sm:p-8">
         <p className="font-mono text-sm break-all text-phosphor sm:text-lg">{PROFILE.email}</p>
-        <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+        <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <a
             href={`mailto:${PROFILE.email}`}
             className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-phosphor px-6 font-medium text-night transition hover:bg-phosphor-soft"
@@ -46,6 +47,7 @@ export function Contact() {
             {copied ? <CheckIcon size={18} /> : <CopyIcon size={18} />}
             <span aria-live="polite">{copied ? t.copied : t.copy}</span>
           </button>
+          <CvLink />
         </div>
         <ul className="mt-6 flex flex-wrap gap-3">
           <li>

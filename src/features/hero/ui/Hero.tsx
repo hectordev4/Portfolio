@@ -1,6 +1,7 @@
 import { LanguageSwitch, useLocalized } from '@/core/i18n';
 import { TvScreen } from '@/features/crt';
 import { PROFILE } from '@/shared/data/profile';
+import { CvLink } from '@/shared/ui/CvLink';
 import { ArrowDownIcon, GithubIcon, LinkedinIcon, MailIcon, PinIcon } from '@/shared/ui/icons';
 import { heroContent } from '../data/hero.content';
 import { ChannelGuide } from './ChannelGuide';
@@ -53,7 +54,7 @@ export function Hero() {
                 </span>
               </p>
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <a
                   href="#/projects"
                   className="inline-flex min-h-12 items-center justify-center rounded-full bg-phosphor px-6 font-medium text-night transition hover:bg-phosphor-soft"
@@ -66,6 +67,7 @@ export function Hero() {
                 >
                   {t.secondaryCta}
                 </a>
+                <CvLink />
               </div>
 
               <ul className="mt-8 flex gap-2" aria-label="Links">

@@ -30,3 +30,10 @@ describe('resolveCommand', () => {
     expect(run('sudo rm -rf')).toEqual({ kind: 'unknown' });
   });
 });
+
+describe('resolveCommand · cv', () => {
+  it('opens the CV', () => {
+    expect(resolveCommand('CV', ['home'], [])).toEqual({ kind: 'cv' });
+    expect(resolveCommand('currículo', ['home'], [])).toEqual({ kind: 'cv' });
+  });
+});

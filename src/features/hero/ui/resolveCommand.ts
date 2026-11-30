@@ -1,7 +1,11 @@
 import type { ChannelId } from '@/core/channels';
 
 export type Command =
-  { kind: 'tune'; id: ChannelId } | { kind: 'help' } | { kind: 'clear' } | { kind: 'unknown' };
+  | { kind: 'tune'; id: ChannelId }
+  | { kind: 'help' }
+  | { kind: 'clear' }
+  | { kind: 'cv' }
+  | { kind: 'unknown' };
 
 const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 
@@ -15,6 +19,7 @@ export function resolveCommand(
   if (!text) return { kind: 'unknown' };
   if (['help', 'ayuda', '?', 'ls'].includes(text)) return { kind: 'help' };
   if (['clear', 'cls', 'limpiar'].includes(text)) return { kind: 'clear' };
+  if (['cv', 'resume', 'curriculum', 'curriculo'].includes(text)) return { kind: 'cv' };
 
   if (/^\d{1,2}$/.test(text)) {
     const id = ids[Number(text)];
