@@ -2,6 +2,11 @@
 
 Personal portfolio of **Hector Valverde Cana**, full-stack developer (Angular · React · TypeScript · Spring Boot) in Barcelona.
 
+The first screen sits inside an old TV, using the CRT effect from [tvScreenFX](https://github.com/hectordev4/tvScreenFX). The rest of the page is a readable dark layout in the same palette.
+
+## Features
+- **CRT first screen**: the [tvScreenFX](https://github.com/hectordev4/tvScreenFX) effect (glow, scanlines, rolling bar, static) as a React component; it stops with `prefers-reduced-motion`
+
 ## Stack
 - React 19 + TypeScript (strict, `noUncheckedIndexedAccess`), Vite
 - Tailwind CSS 4 (theme tokens in `src/styles/global.css`)
@@ -23,6 +28,7 @@ Feature folders, imported one way only: `app` → `features` → `shared` / `cor
 src/
   app/            App: providers and page order
   features/       one folder per section of the page
+    crt/          TvScreen: the tvScreenFX layers as a React component
   shared/         pieces used by several features (profile data, icons, Section, Tag, hooks)
   styles/         global CSS and theme tokens
 ```

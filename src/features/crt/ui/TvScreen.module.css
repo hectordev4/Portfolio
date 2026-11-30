@@ -1,0 +1,114 @@
+/* Ported from github.com/hectordev4/tvScreenFX */
+
+.tv {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 1.75rem;
+  background: #000;
+  box-shadow:
+    0 0 0 1px var(--color-slate-line),
+    0 0 60px -10px rgb(51 231 39 / 0.25);
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  background: radial-gradient(circle, rgb(17 92 34) 0%, rgb(5 74 15) 50%, rgb(0 31 7) 100%);
+  opacity: 0.6;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.stripes {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+    0deg,
+    #52ba99 25%,
+    #00000080 25%,
+    #00000080 50%,
+    #52ba99 50%,
+    #52ba99 75%,
+    #00000080 75%,
+    #00000080 100%
+  );
+  background-size: 4px 4px;
+  opacity: 0.05;
+}
+
+.distortion {
+  position: absolute;
+  inset: 0;
+  animation: horizontal-move 0.2s linear infinite reverse;
+}
+
+.bar {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 9px;
+  opacity: 0.5;
+  background-image: linear-gradient(
+    179deg,
+    #2eff8f9c 25%,
+    #00000080 25%,
+    #00000080 50%,
+    #2eff8fb9 50%,
+    #2eff8fc2 75%,
+    #00000080 75%,
+    #00000080 100%
+  );
+  background-size: 114.6px 2px;
+  box-shadow: 0 0 100px 20px #2eff9066;
+  animation: vertical-move 5s linear infinite;
+}
+
+.noise {
+  position: absolute;
+  inset: -200%;
+  background-image: var(--crt-noise);
+  opacity: 0.07;
+  animation: shift 0.3s linear infinite both;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+}
+
+@keyframes horizontal-move {
+  from { transform: translateX(100%); }
+  to { transform: translateX(-100%); }
+}
+
+/* The bar crosses the whole screen, whatever its height */
+@keyframes vertical-move {
+  from { top: 100%; }
+  to { top: -10%; }
+}
+
+@keyframes shift {
+  from { transform: translate(10%, 10%); }
+  to { transform: translate(-10%, -10%); }
+}
+
+@media (min-width: 1024px) {
+  .tv {
+    border-radius: 3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .distortion,
+  .bar,
+  .noise {
+    animation: none;
+  }
+  .bar {
+    display: none;
+  }
+}
