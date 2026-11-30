@@ -8,6 +8,9 @@ export type NavContent = {
   next: string;
   guide: string;
   close: string;
+  github: string;
+  linkedin: string;
+  mail: string;
 };
 
 export const navContent: Localized<NavContent> = {
@@ -18,6 +21,9 @@ export const navContent: Localized<NavContent> = {
     next: 'Canal siguiente',
     guide: 'Guía de canales',
     close: 'Cerrar la guía',
+    github: 'GitHub',
+    linkedin: 'LinkedIn',
+    mail: 'Escríbeme un email',
   },
   en: {
     label: 'Channels',
@@ -26,5 +32,8 @@ export const navContent: Localized<NavContent> = {
     next: 'Next channel',
     guide: 'Channel guide',
     close: 'Close the guide',
+    github: 'GitHub',
+    linkedin: 'LinkedIn',
+    mail: 'Send me an email',
   },
 };

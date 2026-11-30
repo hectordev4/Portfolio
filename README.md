@@ -20,7 +20,7 @@ The whole site is an old TV: the home screen uses the CRT effect from [tvScreenF
 - **Skills as a mixing desk**: every skill is a fader set to Daily, Solid or Learning, grouped in three buses; every language is an analog VU meter (native at 0 VU); the three soft skills. Faders rise and needles swing in, except with `prefers-reduced-motion`; levels are written out for screen readers. Levels live in `skills.content.ts`
 - **Contact**: email with mailto and copy-to-clipboard, LinkedIn, GitHub; footer
 - **CV download**: the Full-Stack CV as a PDF in the page's language (Spanish or English), from the hero, the Contact channel and the guide's `cv` command. The PDFs are exported from the Figma CVs with a text layer, so their text can be searched and copied
-- **Channel controls**: on desktop, the `.dev |` tree from the Mockup-Portfolio design (purple branches, numbered channels, language switch); on phones, a slim remote in dark Indian rosewood with a 2 px brushed-aluminium edge: the guide (a square with three carved lines), a small display with the channel, then channel down and channel up; phones that can buzz on each press. Arrow keys, the TV-remote ChannelUp / ChannelDown keys and a sideways swipe also change channel; an on-screen label shows "CH 01 PROJECTS" for a moment after each switch
+- **Channel controls**: on desktop, a tall version of the wooden remote (IR window and `.dev` mark, channel display, one key per channel with the one on air lit, CH− / CH+, small metal keys with the GitHub, LinkedIn and email logos, and the language switch); on phones, a slim remote in dark Indian rosewood with a 2 px brushed-aluminium edge: the guide (a square with three carved lines), a small display with the channel, then channel down and channel up; phones that can buzz on each press. Arrow keys, the TV-remote ChannelUp / ChannelDown keys and a sideways swipe also change channel; an on-screen label shows "CH 01 PROJECTS" for a moment after each switch
 - **Accessible**: one h1, labelled sections, skip link, visible focus, 44–56 px touch targets, the new channel announced and focused, every animation off with `prefers-reduced-motion`
 - **hectordev4 once per screen**: the handle links to GitHub, inside the TV on home and top right on desktop everywhere else
 - **No third-party requests**: fonts self-hosted with Fontsource, icons as inline SVG
@@ -82,7 +82,7 @@ To update a CV, replace `public/cv/hector-valverde-cv-es.pdf` or `-en.pdf`.
 ### 0.1.0
 - Rebuilt in React + TypeScript with feature folders, Tailwind 4 and Vitest
 - The site as a TV: every section a channel with its own address; every switch slides the page, leaving or returning to home adds a burst of static, and the screen switches on every time home appears
-- Channel controls: the `.dev |` tree on desktop, a channel bar on phones, arrow keys, swipe and an on-screen channel label
+- Channel controls: a wooden remote on desktop and phones, arrow keys, swipe and an on-screen channel label
 - Home: tvScreenFX, an interactive channel guide, CV download
 - Channels: About (a signal chain from sound to code), Projects (real Lavrel captures and five decisions from its wiki, plus HAMD), Design (Figma process), Background, Skills (a mixing desk with faders and VU meters), Contact
 - Spanish and English throughout, with the Full-Stack CV in each language
