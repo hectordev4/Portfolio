@@ -15,6 +15,8 @@ The first screen sits inside an old TV, using the CRT effect from [tvScreenFX](h
 - **Contact**: email with mailto and copy-to-clipboard, LinkedIn, GitHub; footer
 - **Navigation that follows the scroll**: a bottom tab bar on phones and a top bar from 1024 px, shown once the hero is gone, marking the current section (`aria-current`)
 - **Accessible**: one h1, labelled sections, skip link, visible focus, 44–56 px touch targets
+- **No third-party requests**: fonts self-hosted with Fontsource, icons as inline SVG
+- **Share previews**: meta description and Open Graph tags
 
 ## Stack
 - React 19 + TypeScript (strict, `noUncheckedIndexedAccess`), Vite
@@ -55,3 +57,14 @@ src/
 Text lives in `src/features/*/data/*.content.ts`, written once in Spanish (`es`) and once in English (`en`). TypeScript checks that both languages have every field.
 
 Lavrel screenshots: `ProjectMedia` accepts `screenshots={{ phone, desktop }}`; until then it shows Lavrel's logo.
+
+## Deploy
+Static site: `npm run build` and serve `dist/`. On Vercel, import the repository; the Vite preset needs no settings.
+
+## Changelog
+### 0.1.0
+- Rebuilt in React + TypeScript with feature folders, Tailwind 4 and Vitest
+- tvScreenFX as the first screen; Spanish and English
+- Hero, Lavrel, experience and education, skills, contact
+- Scroll-aware navigation (tab bar on phones, top bar on desktop)
+- CI on GitHub Actions; meta and share tags
