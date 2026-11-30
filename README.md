@@ -6,6 +6,7 @@ The first screen sits inside an old TV, using the CRT effect from [tvScreenFX](h
 
 ## Features
 - **CRT first screen**: the [tvScreenFX](https://github.com/hectordev4/tvScreenFX) effect (glow, scanlines, rolling bar, static) as a React component; it stops with `prefers-reduced-motion`
+- **Spanish and English**: `?lang=es|en` in the address, then the last choice, then the browser language (Spanish or Catalan → es)
 
 ## Stack
 - React 19 + TypeScript (strict, `noUncheckedIndexedAccess`), Vite
@@ -27,8 +28,12 @@ Feature folders, imported one way only: `app` → `features` → `shared` / `cor
 ```
 src/
   app/            App: providers and page order
+  core/i18n/      language detection, provider, hooks, ES/EN switch
   features/       one folder per section of the page
     crt/          TvScreen: the tvScreenFX layers as a React component
   shared/         pieces used by several features (profile data, icons, Section, Tag, hooks)
   styles/         global CSS and theme tokens
 ```
+
+## Editing content
+Text lives in `src/features/*/data/*.content.ts`, written once in Spanish (`es`) and once in English (`en`). TypeScript checks that both languages have every field.
