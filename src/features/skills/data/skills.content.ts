@@ -61,13 +61,7 @@ export const skillsContent: Localized<SkillsContent> = {
       { title: 'Calidad, diseño y herramientas', prompt: 'ls ./tools', items: TOOLS },
     ],
     softTitle: 'Habilidades personales',
-    soft: [
-      'Comunicación clara',
-      'Trabajo en equipo',
-      'Enseñar y explicar',
-      'Resolución de problemas en directo',
-      'Autonomía',
-    ],
+    soft: ['Liderazgo de equipos', 'Trabajo en equipo', 'Resolución de problemas'],
     languagesTitle: 'Idiomas',
     languages: [
       { name: 'Catalán', level: 'Nativo', value: 100 },
@@ -86,13 +80,7 @@ export const skillsContent: Localized<SkillsContent> = {
       { title: 'Quality, design & tools', prompt: 'ls ./tools', items: TOOLS },
     ],
     softTitle: 'Soft skills',
-    soft: [
-      'Clear communication',
-      'Teamwork',
-      'Teaching and explaining',
-      'Problem-solving under pressure',
-      'Self-driven',
-    ],
+    soft: ['Team leadership', 'Teamwork', 'Problem-solving'],
     languagesTitle: 'Languages',
     languages: [
       { name: 'Catalan', level: 'Native', value: 100 },

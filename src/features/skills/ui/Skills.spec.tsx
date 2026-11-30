@@ -26,4 +26,18 @@ describe('Skills', () => {
       .closest('li')!;
     expect(english).toHaveTextContent('B2–C1');
   });
+
+  it('lists the three soft skills used on the CV and LinkedIn too', () => {
+    render(
+      <LanguageProvider initial="en">
+        <Skills />
+      </LanguageProvider>,
+    );
+    const soft = within(screen.getByRole('list', { name: 'Soft skills' }));
+    expect(soft.getAllByRole('listitem').map((li) => li.textContent)).toEqual([
+      'Team leadership',
+      'Teamwork',
+      'Problem-solving',
+    ]);
+  });
 });
