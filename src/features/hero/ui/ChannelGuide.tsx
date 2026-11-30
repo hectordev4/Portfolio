@@ -32,6 +32,11 @@ export function ChannelGuide({ className = '' }: { className?: string }) {
     if (command.kind === 'help')
       return print(echo, ...t.help.map((text) => ({ text, tone: 'out' as const })));
     if (command.kind === 'unknown') return print(echo, { text: t.unknown(typed), tone: 'error' });
+    if (command.kind === 'cv') {
+      print(echo, { text: t.cv, tone: 'out' });
+      window.open(PROFILE.cv[lang], '_blank', 'noopener');
+      return;
+    }
     print(echo, { text: t.tuning(`CH ${channelNumber(command.id, ids)} ${names[command.id]}`), tone: 'out' });
     goTo(command.id);
   };

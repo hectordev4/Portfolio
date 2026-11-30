@@ -17,10 +17,11 @@ The first screen sits inside an old TV, using the CRT effect from [tvScreenFX](h
 - **Experience and education**: two timelines, with the same wording as the CVs
 - **Skills as a mixing desk**: every skill is a fader set to Daily, Solid or Learning, grouped in three buses; every language is an analog VU meter (native at 0 VU); the three soft skills. Faders rise and needles swing in, except with `prefers-reduced-motion`; levels are written out for screen readers. Levels live in `skills.content.ts`
 - **Contact**: email with mailto and copy-to-clipboard, LinkedIn, GitHub; footer
+- **CV download**: the Full-Stack CV as a PDF in the page's language (Spanish or English), from the hero, the Contact channel and the guide's `cv` command. The PDFs are exported from the Figma CVs with a text layer, so their text can be searched and copied
 - **Channel controls**: on desktop, the `.dev |` tree from the Mockup-Portfolio design (purple branches, numbered channels, language switch); on phones, a bar with channel down, the channel guide and channel up. Arrow keys, the TV-remote ChannelUp / ChannelDown keys and a sideways swipe also change channel; an on-screen label shows "CH 01 PROJECTS" for a moment after each switch
 - **Accessible**: one h1, labelled sections, skip link, visible focus, 44–56 px touch targets
 - **No third-party requests**: fonts self-hosted with Fontsource, icons as inline SVG
-- **Share previews**: meta description and Open Graph tags
+- **Share previews**: meta description, Open Graph tags and a 1200×630 image of the TV home screen (`public/og.jpg`)
 
 ## Stack
 - React 19 + TypeScript (strict, `noUncheckedIndexedAccess`), Vite
@@ -67,6 +68,10 @@ Lavrel captures live in `src/features/projects/assets/` (WebP); replace the file
 
 ## Deploy
 Static site: `npm run build` and serve `dist/`. On Vercel, import the repository; the Vite preset needs no settings.
+
+Set `VITE_SITE_URL` to the site's public address (for example `https://hectordev4.vercel.app`, no trailing slash) in Vercel's environment variables: LinkedIn and other sites need an absolute address for the share image. Without it the image path stays relative.
+
+To update a CV, replace `public/cv/hector-valverde-cv-es.pdf` or `-en.pdf`.
 
 ## Changelog
 ### 0.1.0

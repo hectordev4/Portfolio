@@ -8,6 +8,7 @@ export type GuideContent = {
   placeholder: string;
   descriptions: Partial<Record<ChannelId, string>>;
   tuning: (channel: string) => string;
+  cv: string;
   unknown: (command: string) => string;
   help: readonly string[];
 };
@@ -27,10 +28,12 @@ export const guideContent: Localized<GuideContent> = {
       contact: 'email, LinkedIn y CV',
     },
     tuning: (c) => `sintonizando ${c}…`,
+    cv: 'abriendo el CV (PDF)…',
     unknown: (c) => `comando no encontrado: ${c} · prueba "ayuda"`,
     help: [
       'número (2, 02, ch 2) o nombre → cambia de canal',
       'flechas ← → o deslizar → canal anterior / siguiente',
+      'cv → abre el CV en PDF',
       'clear → limpia la pantalla',
     ],
   },
@@ -48,10 +51,12 @@ export const guideContent: Localized<GuideContent> = {
       contact: 'email, LinkedIn and CV',
     },
     tuning: (c) => `tuning to ${c}…`,
+    cv: 'opening the CV (PDF)…',
     unknown: (c) => `command not found: ${c} · try "help"`,
     help: [
       'number (2, 02, ch 2) or name → change channel',
       'arrows ← → or swipe → previous / next channel',
+      'cv → opens the CV as a PDF',
       'clear → clear the screen',
     ],
   },
