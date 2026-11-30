@@ -20,7 +20,7 @@ The whole site is an old TV: the home screen uses the CRT effect from [tvScreenF
 - **Skills as a mixing desk**: every skill is a fader set to Daily, Solid or Learning, grouped in three buses; every language is an analog VU meter (native at 0 VU); the three soft skills. Faders rise and needles swing in, except with `prefers-reduced-motion`; levels are written out for screen readers. Levels live in `skills.content.ts`
 - **Contact**: email with mailto and copy-to-clipboard, LinkedIn, GitHub; footer
 - **CV download**: the Full-Stack CV as a PDF in the page's language (Spanish or English), from the hero, the Contact channel and the guide's `cv` command. The PDFs are exported from the Figma CVs with a text layer, so their text can be searched and copied
-- **Channel controls**: on desktop, the `.dev |` tree from the Mockup-Portfolio design (purple branches, numbered channels, language switch); on phones, a bar with channel down, the channel guide and channel up. Arrow keys, the TV-remote ChannelUp / ChannelDown keys and a sideways swipe also change channel; an on-screen label shows "CH 01 PROJECTS" for a moment after each switch
+- **Channel controls**: on desktop, the `.dev |` tree from the Mockup-Portfolio design (purple branches, numbered channels, language switch); on phones, the wooden three-knob remote from the same design (channel down, the channel guide, channel up) with a small display showing the channel; phones that can buzz on each press. Arrow keys, the TV-remote ChannelUp / ChannelDown keys and a sideways swipe also change channel; an on-screen label shows "CH 01 PROJECTS" for a moment after each switch
 - **Accessible**: one h1, labelled sections, skip link, visible focus, 44–56 px touch targets, the new channel announced and focused, every animation off with `prefers-reduced-motion`
 - **No third-party requests**: fonts self-hosted with Fontsource, icons as inline SVG
 - **Share previews**: meta description, Open Graph tags and a 1200×630 image of the TV home screen (`public/og.jpg`)
@@ -58,7 +58,7 @@ src/
     experience/   education and work timelines
     skills/       mixing desk: faders, VU meters, soft skills
     contact/      contact card and footer
-    nav/          channel tree (desktop), channel bar (phones), keys, swipe, on-screen label
+    nav/          channel tree (desktop), wooden remote (phones), keys, swipe, on-screen label
   shared/         pieces used by several features (profile data, icons, Section, Tag, CvLink)
   styles/         global CSS and theme tokens
 ```

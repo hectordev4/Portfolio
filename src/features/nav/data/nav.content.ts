@@ -7,6 +7,7 @@ export type NavContent = {
   previous: string;
   next: string;
   guide: string;
+  guideShort: string;
   close: string;
 };
 
@@ -17,6 +18,7 @@ export const navContent: Localized<NavContent> = {
     previous: 'Canal anterior',
     next: 'Canal siguiente',
     guide: 'Guía de canales',
+    guideShort: 'Guía',
     close: 'Cerrar la guía',
   },
   en: {
@@ -25,6 +27,7 @@ export const navContent: Localized<NavContent> = {
     previous: 'Previous channel',
     next: 'Next channel',
     guide: 'Channel guide',
+    guideShort: 'Guide',
     close: 'Close the guide',
   },
 };
