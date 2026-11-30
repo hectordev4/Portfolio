@@ -52,6 +52,25 @@ export const PinIcon = (p: IconProps) => (
   </svg>
 );
 
+export const FolderIcon = (p: IconProps) => (
+  <svg viewBox="0 0 24 24" {...stroke} {...base(p)}>
+    <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9l-.81-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+  </svg>
+);
+
+export const BriefcaseIcon = (p: IconProps) => (
+  <svg viewBox="0 0 24 24" {...stroke} {...base(p)}>
+    <rect x="2" y="7" width="20" height="14" rx="2" />
+    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+  </svg>
+);
+
+export const CodeIcon = (p: IconProps) => (
+  <svg viewBox="0 0 24 24" {...stroke} {...base(p)}>
+    <path d="m16 18 6-6-6-6M8 6l-6 6 6 6" />
+  </svg>
+);
+
 export const CopyIcon = (p: IconProps) => (
   <svg viewBox="0 0 24 24" {...stroke} {...base(p)}>
     <rect x="9" y="9" width="13" height="13" rx="2" />
