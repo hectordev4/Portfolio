@@ -5,6 +5,7 @@ Personal portfolio of **Hector Valverde Cana**, full-stack developer (Angular ·
 The first screen sits inside an old TV, using the CRT effect from [tvScreenFX](https://github.com/hectordev4/tvScreenFX). The rest of the page is a readable dark layout in the same palette.
 
 ## Features
+- **Channels**: every section is a TV channel with its own address (`#/projects`, `#/contact`...). Changing channel slides the page left or right, by channel order, under a short burst of static; Back and Forward work, and focus moves to the new channel's heading. With `prefers-reduced-motion` the change is instant
 - **CRT first screen**: the [tvScreenFX](https://github.com/hectordev4/tvScreenFX) effect (glow, scanlines, rolling bar, static) as a React component; it stops with `prefers-reduced-motion`
 - **Spanish and English**: `?lang=es|en` in the address, then the last choice, then the browser language (Spanish or Catalan → es)
 - **Hero**: name, role, short pitch, links to GitHub, LinkedIn and email; on desktop, a terminal with the stack written as code
@@ -39,7 +40,8 @@ Feature folders, imported one way only: `app` → `features` → `shared` / `cor
 
 ```
 src/
-  app/            App: providers and page order
+  app/            App: providers and the channel line-up (app/channels.tsx)
+  core/channels/  channel line-up, hash routing, the slide and static transition
   core/i18n/      language detection, provider, hooks, ES/EN switch
   features/       one folder per section of the page
     crt/          TvScreen: the tvScreenFX layers as a React component
@@ -49,7 +51,7 @@ src/
     skills/       skills by area, soft skills, languages
     contact/      contact card and footer
     nav/          bottom tab bar (phones) and top bar (desktop)
-  shared/         pieces used by several features (profile data, icons, Section, Tag, hooks)
+  shared/         pieces used by several features (profile data, icons, Section, Tag)
   styles/         global CSS and theme tokens
 ```
 

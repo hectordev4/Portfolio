@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useChannelNumber } from '@/core/channels';
 import { useLocalized } from '@/core/i18n';
 import { PROFILE } from '@/shared/data/profile';
 import { Section } from '@/shared/ui/Section';
@@ -7,6 +8,7 @@ import { contactContent } from '../data/contact.content';
 
 export function Contact() {
   const t = useLocalized(contactContent);
+  const index = useChannelNumber('contact');
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -25,7 +27,7 @@ export function Contact() {
   };
 
   return (
-    <Section id="contact" index="04" kicker={t.kicker} title={t.title} intro={t.intro}>
+    <Section id="contact" index={index} kicker={t.kicker} title={t.title} intro={t.intro}>
       <div className="rounded-3xl border border-phosphor/30 bg-rich-black/80 p-5 shadow-[0_0_60px_-20px_rgb(51_231_39/0.35)] sm:p-8">
         <p className="font-mono text-sm break-all text-phosphor sm:text-lg">{PROFILE.email}</p>
         <div className="mt-5 flex flex-col gap-3 sm:flex-row">

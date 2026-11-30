@@ -1,3 +1,4 @@
+import { useChannelNumber } from '@/core/channels';
 import { useLocalized } from '@/core/i18n';
 import { Section } from '@/shared/ui/Section';
 import { Tag } from '@/shared/ui/Tag';
@@ -5,9 +6,10 @@ import { skillsContent } from '../data/skills.content';
 
 export function Skills() {
   const t = useLocalized(skillsContent);
+  const index = useChannelNumber('skills');
 
   return (
-    <Section id="skills" index="03" kicker={t.kicker} title={t.title} intro={t.intro}>
+    <Section id="skills" index={index} kicker={t.kicker} title={t.title} intro={t.intro}>
       <div className="grid gap-5 md:grid-cols-3">
         {t.groups.map((g) => (
           <div key={g.title} className="rounded-2xl border border-slate-line bg-rich-black/70 p-5">

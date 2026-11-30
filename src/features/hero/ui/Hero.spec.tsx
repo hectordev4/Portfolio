@@ -18,7 +18,7 @@ describe('Hero', () => {
   it('speaks the chosen language', () => {
     renderIn('es');
     expect(screen.getByText('Desarrollador Full-Stack')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Contacto' })).toHaveAttribute('href', '#contact');
+    expect(screen.getByRole('link', { name: 'Contacto' })).toHaveAttribute('href', '#/contact');
   });
 
   it('opens GitHub and LinkedIn in a new tab and mails directly', () => {

@@ -1,0 +1,123 @@
+.deck {
+  position: relative;
+  overflow-x: clip;
+}
+
+.layer {
+  will-change: transform;
+}
+
+.leaving {
+  position: absolute;
+  inset: 0 0 auto 0;
+  pointer-events: none;
+}
+
+.enter-next {
+  animation: in-from-right var(--switch-ms) cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.enter-prev {
+  animation: in-from-left var(--switch-ms) cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.leave-next {
+  animation: out-to-left var(--switch-ms) cubic-bezier(0.4, 0, 0.6, 1) both;
+}
+.leave-prev {
+  animation: out-to-right var(--switch-ms) cubic-bezier(0.4, 0, 0.6, 1) both;
+}
+
+@keyframes in-from-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes in-from-left {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes out-to-left {
+  to {
+    transform: translateX(-100%);
+  }
+}
+@keyframes out-to-right {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* A short burst of static over the whole screen while the channel changes */
+.static {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  background-color: rgb(11 11 18 / 0.35);
+  background-image: linear-gradient(0deg, rgb(255 255 255 / 0.08) 50%, transparent 50%), var(--crt-noise);
+  background-size:
+    100% 4px,
+    128px 128px;
+  animation:
+    static-burst var(--switch-ms) steps(9) both,
+    static-jitter 90ms steps(3) infinite;
+  mix-blend-mode: screen;
+}
+
+@keyframes static-burst {
+  0% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.95;
+  }
+  70% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes static-jitter {
+  0% {
+    background-position:
+      0 0,
+      0 0;
+  }
+  33% {
+    background-position:
+      0 1px,
+      -37px 21px;
+  }
+  66% {
+    background-position:
+      0 2px,
+      53px -11px;
+  }
+  100% {
+    background-position:
+      0 0,
+      0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter-next,
+  .enter-prev,
+  .leave-next,
+  .leave-prev,
+  .static {
+    animation: none;
+  }
+  .static,
+  .leaving {
+    display: none;
+  }
+}

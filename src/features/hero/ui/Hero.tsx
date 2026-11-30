@@ -15,11 +15,11 @@ export function Hero() {
   const t = useLocalized(heroContent);
 
   return (
-    <header id="top" className="p-3 lg:p-6">
+    <header id="home" className="p-3 lg:p-6">
       <TvScreen className="min-h-[calc(100svh-1.5rem)] lg:min-h-[calc(100svh-3rem)]">
         <div className="flex min-h-[inherit] flex-col px-5 pt-5 pb-6 sm:px-8 lg:px-16 lg:pt-10 lg:pb-10">
           <div className="flex items-center justify-between gap-4">
-            <a href="#top" className="crt-glow font-mono text-sm text-phosphor">
+            <a href="#/" className="crt-glow font-mono text-sm text-phosphor">
               {PROFILE.handle}
               <span className="crt-caret" aria-hidden="true" />
             </a>
@@ -55,13 +55,13 @@ export function Hero() {
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <a
-                  href="#projects"
+                  href="#/projects"
                   className="inline-flex min-h-12 items-center justify-center rounded-full bg-phosphor px-6 font-medium text-night transition hover:bg-phosphor-soft"
                 >
                   {t.primaryCta}
                 </a>
                 <a
-                  href="#contact"
+                  href="#/contact"
                   className="inline-flex min-h-12 items-center justify-center rounded-full border border-phosphor/60 px-6 font-medium text-phosphor transition hover:bg-phosphor/10"
                 >
                   {t.secondaryCta}
@@ -88,7 +88,7 @@ export function Hero() {
           </div>
 
           <a
-            href="#projects"
+            href="#/projects"
             className="mx-auto inline-flex items-center gap-2 font-mono text-xs text-phosphor-soft/70 hover:text-phosphor"
           >
             <ArrowDownIcon size={16} className="crt-bob" />
