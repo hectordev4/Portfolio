@@ -90,7 +90,7 @@ describe('SiteNav', () => {
 });
 
 describe('RemoteControl', () => {
-  it('puts the guide first, then channel down and channel up', () => {
+  it('puts the guide first, then channel back (<) and channel forward (>)', () => {
     renderAt('#/projects', 'en');
     const remote = screen.getByTestId('remote');
     const names = within(remote)

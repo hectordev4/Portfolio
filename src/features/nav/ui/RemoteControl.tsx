@@ -6,8 +6,8 @@ import { CarvedLines, Knob } from './RemoteParts';
 
 /**
  * Phone controls: a slim Indian-rosewood panel with a brushed-aluminium edge. From the left: the
- * guide (a square with three carved lines), a small display with the channel, channel down and
- * channel up.
+ * guide (a square with three carved lines), a small display with the channel, channel back (<) and
+ * channel forward (>).
  */
 export function RemoteControl({ t }: { t: NavContent }) {
   const { ids, current, step } = useChannels();
@@ -85,7 +85,7 @@ export function RemoteControl({ t }: { t: NavContent }) {
           <div className="relative flex gap-2">
             <Knob
               label={t.previous}
-              sign="−"
+              way="back"
               onPress={() => {
                 setOpen(false);
                 step(-1);
@@ -93,7 +93,7 @@ export function RemoteControl({ t }: { t: NavContent }) {
             />
             <Knob
               label={t.next}
-              sign="+"
+              way="forward"
               onPress={() => {
                 setOpen(false);
                 step(1);

@@ -2,8 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { channelFromHash, hashFor, prefersReducedMotion, type ChannelId, type Direction } from './channels';
 import { ChannelContext } from './context';
 
-/** How long the slide (and, to or from home, the static burst) lasts, in ms. */
-export const SWITCH_MS = 450;
+/** How long the slide (and, to or from home, the static burst) lasts, in ms: about a finger swipe. */
+export const SWITCH_MS = 320;
 
 type Props = { ids: readonly ChannelId[]; children: ReactNode };
 
@@ -13,6 +13,7 @@ export function ChannelProvider({ ids, children }: Props) {
   const [previous, setPrevious] = useState<ChannelId | null>(null);
   const [direction, setDirection] = useState<Direction>(1);
   const [withStatic, setWithStatic] = useState(false);
+  const [previousScroll, setPreviousScroll] = useState(0);
   const currentRef = useRef(current);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
@@ -23,7 +24,9 @@ export function ChannelProvider({ ids, children }: Props) {
       setDirection(ids.indexOf(next) > ids.indexOf(from) ? 1 : -1);
       currentRef.current = next;
       setCurrent(next);
-      window.scrollTo({ top: 0 });
+      // Jump (not smooth-scroll) to the top, and remember where the old page was so it leaves from there
+      const y = window.scrollY;
+      window.scrollTo({ top: 0, behavior: 'instant' });
       clearTimeout(timer.current);
       if (prefersReducedMotion()) {
         setPrevious(null);
@@ -31,6 +34,7 @@ export function ChannelProvider({ ids, children }: Props) {
       }
       // Every switch slides; the static burst only when leaving or coming back to home
       setWithStatic(from === 'home' || next === 'home');
+      setPreviousScroll(y);
       setPrevious(from);
       timer.current = setTimeout(() => setPrevious(null), SWITCH_MS);
     },
@@ -64,8 +68,8 @@ export function ChannelProvider({ ids, children }: Props) {
   );
 
   const value = useMemo(
-    () => ({ ids, current, previous, direction, withStatic, goTo, step }),
-    [ids, current, previous, direction, withStatic, goTo, step],
+    () => ({ ids, current, previous, previousScroll, direction, withStatic, goTo, step }),
+    [ids, current, previous, previousScroll, direction, withStatic, goTo, step],
   );
   return <ChannelContext.Provider value={value}>{children}</ChannelContext.Provider>;
 }

@@ -24,7 +24,7 @@ function SocialKey({ href, label, children }: { href: string; label: string; chi
 
 /**
  * Desktop menu: the wooden remote again, taller and with more on it. From the top: the IR window and
- * the ".dev" mark, the analog language switch, the channel display, one charcoal push switch per
+ * the ".hectordev4" mark, the analog language switch, the channel display, one charcoal push switch per
  * channel (the one on air stays pressed and lights up green), and small black keys to GitHub,
  * LinkedIn and email. No CH− / CH+ here: every channel has its own switch.
  */
@@ -54,7 +54,7 @@ export function DesktopRemote({ t }: { t: NavContent }) {
               href={hashFor('home')}
               className="font-mono text-sm text-[#170a05] [text-shadow:0_1px_0_rgb(255_235_215/0.16)] hover:text-phosphor hover:[text-shadow:0_0_6px_var(--color-phosphor)]"
             >
-              .dev
+              .hectordev4
             </a>
           </div>
 

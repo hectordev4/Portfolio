@@ -9,10 +9,11 @@ type Props = { render: (id: ChannelId) => ReactNode };
 
 /**
  * Shows the current channel. While switching, the old one slides out and the new one slides in
- * (left or right, by channel order); leaving or returning to home adds a short burst of static.
+ * (left or right, by channel order), side by side on the same curve like one strip; the old one
+ * leaves from where the visitor had scrolled. Leaving or returning to home adds a burst of static.
  */
 export function ChannelDeck({ render }: Props) {
-  const { current, previous, direction, withStatic } = useChannels();
+  const { current, previous, previousScroll, direction, withStatic } = useChannels();
   const live = useRef<HTMLDivElement>(null);
   const first = useRef(true);
 
@@ -35,11 +36,16 @@ export function ChannelDeck({ render }: Props) {
   return (
     <div className={styles.deck} style={vars} data-testid="channel-deck">
       {previous && (
-        <div className={`${styles.layer} ${styles.leaving} ${leave}`} aria-hidden="true" inert>
+        <div
+          className={`${styles.leaving} ${leave}`}
+          style={{ '--from-y': `${-previousScroll}px` } as CSSProperties}
+          aria-hidden="true"
+          inert
+        >
           {render(previous)}
         </div>
       )}
-      <div key={current} ref={live} className={`${styles.layer} ${enter}`} data-channel={current}>
+      <div key={current} ref={live} className={enter} data-channel={current}>
         {render(current)}
       </div>
       {previous && withStatic && (
