@@ -51,6 +51,15 @@ describe('ChannelDeck', () => {
     expect(screen.getAllByRole('heading')).toHaveLength(1);
   });
 
+  it('switches between two channels other than home at once, without static', () => {
+    window.location.hash = '#/projects';
+    setup();
+    act(() => screen.getByRole('button', { name: 'contact' }).click());
+    expect(screen.queryByTestId('channel-static')).not.toBeInTheDocument();
+    expect(screen.getAllByRole('heading')).toHaveLength(1);
+    expect(screen.getByRole('heading', { name: 'contact' })).toHaveFocus();
+  });
+
   it('wraps around when stepping down from the first channel', () => {
     setup();
     act(() => screen.getByRole('button', { name: 'down' }).click());

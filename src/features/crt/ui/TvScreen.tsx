@@ -6,7 +6,7 @@ import styles from './TvScreen.module.css';
 type TvScreenProps = {
   children: ReactNode;
   className?: string;
-  /** Play the switch-on animation the first time this visit. */
+  /** Play the switch-on animation every time the screen appears. */
   powerOn?: boolean;
 };
 

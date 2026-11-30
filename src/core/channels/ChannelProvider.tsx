@@ -24,7 +24,8 @@ export function ChannelProvider({ ids, children }: Props) {
       setCurrent(next);
       window.scrollTo({ top: 0 });
       clearTimeout(timer.current);
-      if (prefersReducedMotion()) {
+      // The slide and the static only when leaving or coming back to the home channel
+      if (prefersReducedMotion() || (from !== 'home' && next !== 'home')) {
         setPrevious(null);
         return;
       }

@@ -2,14 +2,14 @@
 
 Personal portfolio of **Hector Valverde Cana**, full-stack developer (Angular · React · TypeScript · Spring Boot) in Barcelona.
 
-The whole site is an old TV: the home screen uses the CRT effect from [tvScreenFX](https://github.com/hectordev4/tvScreenFX), every section is a channel, and changing channel slides the page under a burst of static. The design follows Hector's Mockup-Portfolio file in Figma.
+The whole site is an old TV: the home screen uses the CRT effect from [tvScreenFX](https://github.com/hectordev4/tvScreenFX), every section is a channel, and leaving or coming back to home slides the page under a burst of static while the TV switches on again. The design follows Hector's Mockup-Portfolio file in Figma.
 
 **Channels:** 00 Home · 01 About · 02 Projects · 03 Design · 04 Background · 05 Skills · 06 Contact
 
 ## Features
-- **Channels**: every section is a TV channel with its own address (`#/projects`, `#/contact`...). Changing channel slides the page left or right, by channel order, under a short burst of static; Back and Forward work, and focus moves to the new channel's heading. With `prefers-reduced-motion` the change is instant
+- **Channels**: every section is a TV channel with its own address (`#/projects`, `#/contact`...). Leaving or coming back to the home channel slides the page left or right under a short burst of static; between the other channels the change is instant; Back and Forward work, and focus moves to the new channel's heading. With `prefers-reduced-motion` the change is instant
 - **CRT first screen**: the [tvScreenFX](https://github.com/hectordev4/tvScreenFX) effect (glow, scanlines, rolling bar, static) as a React component; it stops with `prefers-reduced-motion`
-- **The TV turns on**: on the first visit the screen switches on like an old CRT (a dot, a line, then the picture with a flash). It plays once per visit and never with `prefers-reduced-motion`
+- **The TV turns on**: every time the home channel appears (on arrival and when coming back), the screen switches on like an old CRT (a dot, a line, then the picture with a flash); never with `prefers-reduced-motion`
 - **Spanish and English**: `?lang=es|en` in the address, then the last choice, then the browser language (Spanish or Catalan → es)
 - **Hero**: name, role, short pitch, links to GitHub, LinkedIn and email, and an interactive **channel guide**: a terminal that lists the channels (click one) and takes commands (a number such as `2` or `ch 02`, a channel name in Spanish or English, `help` / `ayuda`, `clear`)
 - **Mobile-first**: designed at 390 px, adapted for desktop from 1024 px
@@ -80,7 +80,7 @@ To update a CV, replace `public/cv/hector-valverde-cv-es.pdf` or `-en.pdf`.
 ## Changelog
 ### 0.1.0
 - Rebuilt in React + TypeScript with feature folders, Tailwind 4 and Vitest
-- The site as a TV: every section a channel with its own address, a slide and a burst of static between channels, and the screen switching on when the site opens
+- The site as a TV: every section a channel with its own address; leaving or returning to home slides the page under a burst of static, and the screen switches on every time home appears
 - Channel controls: the `.dev |` tree on desktop, a channel bar on phones, arrow keys, swipe and an on-screen channel label
 - Home: tvScreenFX, an interactive channel guide, CV download
 - Channels: About (a signal chain from sound to code), Projects (real Lavrel captures and five decisions from its wiki, plus HAMD), Design (Figma process), Background, Skills (a mixing desk with faders and VU meters), Contact

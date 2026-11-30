@@ -33,9 +33,7 @@ describe('TvScreen', () => {
 });
 
 describe('TvScreen power-on', () => {
-  beforeEach(() => sessionStorage.clear());
-
-  it('switches on the first time in a visit, not when shown again', () => {
+  it('switches on every time it is shown', () => {
     const first = render(
       <TvScreen powerOn>
         <p>x</p>
@@ -49,7 +47,7 @@ describe('TvScreen power-on', () => {
         <p>x</p>
       </TvScreen>,
     );
-    expect(screen.getByTestId('crt-tube').className).not.toMatch(/powerOn/);
+    expect(screen.getByTestId('crt-tube').className).toMatch(/powerOn/);
   });
 
   it('never plays with reduced motion', () => {
