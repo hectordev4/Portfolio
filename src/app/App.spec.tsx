@@ -22,7 +22,7 @@ describe('App', () => {
       window.location.hash = '#/skills';
       window.dispatchEvent(new HashChangeEvent('hashchange'));
     });
-    expect(screen.getByRole('region', { name: /skills|con qué trabajo|what i work with/i })).toHaveAttribute(
+    expect(screen.getByRole('region', { name: /mesa de mezclas|mixing desk/i })).toHaveAttribute(
       'id',
       'skills',
     );
