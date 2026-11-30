@@ -4,21 +4,24 @@ import { LanguageProvider } from '../LanguageProvider';
 import { LanguageSwitch } from './LanguageSwitch';
 
 describe('LanguageSwitch', () => {
-  it('marks the current language and switches on click', async () => {
+  it('is one button that flips the language wherever it is clicked', async () => {
     render(
       <LanguageProvider initial="es">
         <LanguageSwitch />
       </LanguageProvider>,
     );
-    const es = screen.getByRole('button', { name: 'Español' });
-    const en = screen.getByRole('button', { name: 'English' });
-    expect(es).toHaveAttribute('aria-pressed', 'true');
+    const toggle = screen.getByRole('button', { name: 'Idioma: español. Cambiar a English' });
+    expect(toggle).toHaveAttribute('data-lang', 'es');
 
-    await userEvent.click(en);
+    await userEvent.click(screen.getByText('ES'));
 
-    expect(en).toHaveAttribute('aria-pressed', 'true');
+    expect(toggle).toHaveAttribute('data-lang', 'en');
+    expect(toggle).toHaveAccessibleName('Language: English. Switch to español');
     expect(document.documentElement.lang).toBe('en');
     expect(window.location.search).toContain('lang=en');
     expect(localStorage.getItem('lang')).toBe('en');
+
+    await userEvent.click(toggle);
+    expect(toggle).toHaveAttribute('data-lang', 'es');
   });
 });
