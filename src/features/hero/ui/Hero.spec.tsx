@@ -1,11 +1,14 @@
 import { render, screen } from '@testing-library/react';
+import { ChannelProvider } from '@/core/channels';
 import { LanguageProvider, type Lang } from '@/core/i18n';
 import { Hero } from './Hero';
 
 const renderIn = (lang: Lang) =>
   render(
     <LanguageProvider initial={lang}>
-      <Hero />
+      <ChannelProvider ids={['home', 'projects', 'contact']}>
+        <Hero />
+      </ChannelProvider>
     </LanguageProvider>,
   );
 

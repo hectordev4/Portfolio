@@ -1,4 +1,4 @@
-import type { ChannelId } from '@/core/channels';
+import { channelNames, type ChannelId } from '@/core/channels';
 import type { Localized } from '@/core/i18n';
 
 export type NavContent = {
@@ -13,15 +13,7 @@ export type NavContent = {
 export const navContent: Localized<NavContent> = {
   es: {
     label: 'Canales',
-    channels: {
-      home: 'Inicio',
-      about: 'Sobre mí',
-      projects: 'Proyectos',
-      design: 'Diseño',
-      experience: 'Trayectoria',
-      skills: 'Skills',
-      contact: 'Contacto',
-    },
+    channels: channelNames.es,
     previous: 'Canal anterior',
     next: 'Canal siguiente',
     guide: 'Guía de canales',
@@ -29,15 +21,7 @@ export const navContent: Localized<NavContent> = {
   },
   en: {
     label: 'Channels',
-    channels: {
-      home: 'Home',
-      about: 'About',
-      projects: 'Projects',
-      design: 'Design',
-      experience: 'Background',
-      skills: 'Skills',
-      contact: 'Contact',
-    },
+    channels: channelNames.en,
     previous: 'Previous channel',
     next: 'Next channel',
     guide: 'Channel guide',
