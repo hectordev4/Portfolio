@@ -9,7 +9,7 @@ The first screen sits inside an old TV, using the CRT effect from [tvScreenFX](h
 - **Spanish and English**: `?lang=es|en` in the address, then the last choice, then the browser language (Spanish or Catalan → es)
 - **Hero**: name, role, short pitch, links to GitHub, LinkedIn and email; on desktop, a terminal with the stack written as code
 - **Mobile-first**: designed at 390 px, adapted for desktop from 1024 px
-- **Featured project**: Lavrel, with the live app, both repositories, highlights and stack; tvScreenFX and this repo below
+- **Featured project**: Lavrel, with the live app, both repositories, highlights and stack; below it, HAMD (Movies-Hector-Albert, a team movie app in Angular) and this repo
 - **Experience and education**: two timelines, with the same wording as the CVs
 - **Skills**: grouped by area (the CV keywords), soft skills and languages with their level
 - **Contact**: email with mailto and copy-to-clipboard, LinkedIn, GitHub; footer
@@ -65,6 +65,6 @@ Static site: `npm run build` and serve `dist/`. On Vercel, import the repository
 ### 0.1.0
 - Rebuilt in React + TypeScript with feature folders, Tailwind 4 and Vitest
 - tvScreenFX as the first screen; Spanish and English
-- Hero, Lavrel, experience and education, skills, contact
+- Hero, Lavrel (plus HAMD and this repo), experience and education, skills, contact
 - Scroll-aware navigation (tab bar on phones, top bar on desktop)
 - CI on GitHub Actions; meta and share tags

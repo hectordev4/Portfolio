@@ -40,11 +40,10 @@ describe('Projects', () => {
     ).toBeInTheDocument();
   });
 
-  it('links tvScreenFX', () => {
-    renderIn('es');
-    expect(screen.getByRole('link', { name: /tvScreenFX/ })).toHaveAttribute(
-      'href',
-      'https://github.com/hectordev4/tvScreenFX',
-    );
+  it('links the HAMD movie app and says it was a team project', () => {
+    renderIn('en');
+    const link = screen.getByRole('link', { name: /Movies-Hector-Albert/ });
+    expect(link).toHaveAttribute('href', 'https://github.com/hectordev4/Movies-Hector-Albert');
+    expect(link).toHaveTextContent('team of two');
   });
 });

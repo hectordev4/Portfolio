@@ -16,7 +16,7 @@ const LINKS = {
   live: 'https://lavrel.vercel.app',
   frontend: 'https://github.com/hectordev4/lavrel-frontend',
   backend: 'https://github.com/hectordev4/lavrel-backend',
-  tvScreenFX: 'https://github.com/hectordev4/tvScreenFX',
+  movies: 'https://github.com/hectordev4/Movies-Hector-Albert',
   portfolio: 'https://github.com/hectordev4/portfolio',
 } as const;
 
@@ -84,9 +84,9 @@ export const projectsContent: Localized<ProjectsContent> = {
     alsoTitle: 'También',
     also: [
       {
-        name: 'tvScreenFX',
-        text: 'Efecto de pantalla CRT solo con CSS: el que ves arriba.',
-        href: LINKS.tvScreenFX,
+        name: 'Movies-Hector-Albert',
+        text: 'HAMD, app de cine en Angular con la API de TMDB y Firebase, hecha en equipo de dos. Yo hice la capa de servicios de la API y el login.',
+        href: LINKS.movies,
       },
       {
         name: 'portfolio',
@@ -145,9 +145,9 @@ export const projectsContent: Localized<ProjectsContent> = {
     alsoTitle: 'Also',
     also: [
       {
-        name: 'tvScreenFX',
-        text: 'A CSS-only CRT screen effect: the one at the top of this page.',
-        href: LINKS.tvScreenFX,
+        name: 'Movies-Hector-Albert',
+        text: 'HAMD, a movie app in Angular with the TMDB API and Firebase, built by a team of two. I built the API service layer and the login.',
+        href: LINKS.movies,
       },
       {
         name: 'portfolio',
