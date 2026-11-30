@@ -22,6 +22,7 @@ The whole site is an old TV: the home screen uses the CRT effect from [tvScreenF
 - **CV download**: the Full-Stack CV as a PDF in the page's language (Spanish or English), from the hero, the Contact channel and the guide's `cv` command. The PDFs are exported from the Figma CVs with a text layer, so their text can be searched and copied
 - **Channel controls**: on desktop, the `.dev |` tree from the Mockup-Portfolio design (purple branches, numbered channels, language switch); on phones, a bar with channel down, the channel guide and channel up. Arrow keys, the TV-remote ChannelUp / ChannelDown keys and a sideways swipe also change channel; an on-screen label shows "CH 01 PROJECTS" for a moment after each switch
 - **Accessible**: one h1, labelled sections, skip link, visible focus, 44–56 px touch targets, the new channel announced and focused, every animation off with `prefers-reduced-motion`
+- **hectordev4 once per screen**: the handle links to GitHub, inside the TV on home and top right on desktop everywhere else
 - **No third-party requests**: fonts self-hosted with Fontsource, icons as inline SVG
 - **Share previews**: meta description, Open Graph tags and a 1200×630 image of the TV home screen (`public/og.jpg`)
 

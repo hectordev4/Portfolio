@@ -33,4 +33,12 @@ describe('Hero', () => {
       'mailto:hectordev4.services@gmail.com',
     );
   });
+
+  it('links the handle on the TV to GitHub', () => {
+    renderIn('en');
+    expect(screen.getByRole('link', { name: 'hectordev4' })).toHaveAttribute(
+      'href',
+      'https://github.com/hectordev4',
+    );
+  });
 });

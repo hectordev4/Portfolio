@@ -20,7 +20,13 @@ export function Hero() {
       <TvScreen powerOn className="min-h-[calc(100svh-1.5rem)] lg:min-h-[calc(100svh-3rem)]">
         <div className="flex min-h-[inherit] flex-col px-5 pt-5 pb-6 sm:px-8 lg:px-16 lg:pt-10 lg:pb-10">
           <div className="flex items-center justify-between gap-4">
-            <a href="#/" className="crt-glow font-mono text-sm text-phosphor">
+            <a
+              href={PROFILE.github}
+              target="_blank"
+              rel="noreferrer"
+              title="GitHub"
+              className="crt-glow font-mono text-sm text-phosphor hover:underline"
+            >
               {PROFILE.handle}
               <span className="crt-caret" aria-hidden="true" />
             </a>
