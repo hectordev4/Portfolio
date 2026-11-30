@@ -11,6 +11,7 @@ The first screen sits inside an old TV, using the CRT effect from [tvScreenFX](h
 - **Mobile-first**: designed at 390 px, adapted for desktop from 1024 px
 - **Featured project**: Lavrel, with the live app, both repositories, highlights and stack; tvScreenFX and this repo below
 - **Experience and education**: two timelines, with the same wording as the CVs
+- **Skills**: grouped by area (the CV keywords), soft skills and languages with their level
 
 ## Stack
 - React 19 + TypeScript (strict, `noUncheckedIndexedAccess`), Vite
@@ -39,6 +40,7 @@ src/
     hero/         first screen and the desktop stack terminal
     projects/     Lavrel and other repositories
     experience/   education and work timelines
+    skills/       skills by area, soft skills, languages
   shared/         pieces used by several features (profile data, icons, Section, Tag, hooks)
   styles/         global CSS and theme tokens
 ```
