@@ -41,3 +41,27 @@ describe('Skills', () => {
     ]);
   });
 });
+
+describe('Skills · mixing desk', () => {
+  it('says each fader level in words, for screen readers', () => {
+    render(
+      <LanguageProvider initial="en">
+        <Skills />
+      </LanguageProvider>,
+    );
+    const frontend = within(screen.getByRole('list', { name: 'Frontend' }));
+    expect(frontend.getByTitle('Angular: Daily')).toHaveTextContent('Angular: Daily');
+    const backend = within(screen.getByRole('list', { name: 'Backend & data' }));
+    expect(backend.getByTitle('NestJS: Learning')).toBeInTheDocument();
+  });
+
+  it('shows every language as a VU meter', () => {
+    render(
+      <LanguageProvider initial="es">
+        <Skills />
+      </LanguageProvider>,
+    );
+    expect(screen.getByRole('img', { name: 'Alemán: B1' })).toBeInTheDocument();
+    expect(screen.getAllByRole('img')).toHaveLength(4);
+  });
+});

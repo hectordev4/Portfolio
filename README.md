@@ -15,7 +15,7 @@ The first screen sits inside an old TV, using the CRT effect from [tvScreenFX](h
 - **Featured project**: Lavrel, with real captures of the live app (desktop and phone), the live app and both repositories, highlights, stack, and **How I built it**: five decisions from the project wiki, each with why and what was turned down; below it, HAMD (Movies-Hector-Albert, a team movie app in Angular) and this repo
 - **Design**: the Figma process in three cases (Lavrel: brand, phone and desktop mockups; the MapPigall landing page: wireframe to high fidelity; this portfolio's own mockup), each image described and linked at full size; the steps scroll sideways on phones
 - **Experience and education**: two timelines, with the same wording as the CVs
-- **Skills**: grouped by area (the CV keywords), soft skills and languages with their level
+- **Skills as a mixing desk**: every skill is a fader set to Daily, Solid or Learning, grouped in three buses; every language is an analog VU meter (native at 0 VU); the three soft skills. Faders rise and needles swing in, except with `prefers-reduced-motion`; levels are written out for screen readers. Levels live in `skills.content.ts`
 - **Contact**: email with mailto and copy-to-clipboard, LinkedIn, GitHub; footer
 - **Channel controls**: on desktop, the `.dev |` tree from the Mockup-Portfolio design (purple branches, numbered channels, language switch); on phones, a bar with channel down, the channel guide and channel up. Arrow keys, the TV-remote ChannelUp / ChannelDown keys and a sideways swipe also change channel; an on-screen label shows "CH 01 PROJECTS" for a moment after each switch
 - **Accessible**: one h1, labelled sections, skip link, visible focus, 44–56 px touch targets
@@ -53,7 +53,7 @@ src/
     projects/     Lavrel and other repositories
     design/       Figma process: Lavrel, MapPigall landing page, this portfolio
     experience/   education and work timelines
-    skills/       skills by area, soft skills, languages
+    skills/       mixing desk: faders, VU meters, soft skills
     contact/      contact card and footer
     nav/          channel tree (desktop), channel bar (phones), keys, swipe, on-screen label
   shared/         pieces used by several features (profile data, icons, Section, Tag)
