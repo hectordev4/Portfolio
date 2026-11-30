@@ -20,6 +20,7 @@ The first screen sits inside an old TV, using the CRT effect from [tvScreenFX](h
 - React 19 + TypeScript (strict, `noUncheckedIndexedAccess`), Vite
 - Tailwind CSS 4 (theme tokens in `src/styles/global.css`)
 - Vitest + Testing Library (jsdom), ESLint (typescript-eslint), Prettier
+- GitHub Actions: lint, tests, type-check and build on every push and pull request
 
 ## Scripts
 | Command | What it does |
