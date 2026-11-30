@@ -47,3 +47,33 @@ describe('Projects', () => {
     expect(link).toHaveTextContent('team of two');
   });
 });
+
+describe('Projects · Lavrel case study', () => {
+  it('shows real captures of the app on desktop and phone, described', () => {
+    render(
+      <LanguageProvider initial="en">
+        <Projects />
+      </LanguageProvider>,
+    );
+    expect(screen.getByRole('img', { name: /Lavrel on desktop/ })).toHaveAttribute(
+      'src',
+      expect.stringContaining('lavrel-desktop'),
+    );
+    expect(screen.getByRole('img', { name: /Lavrel on a phone/ })).toHaveAttribute(
+      'src',
+      expect.stringContaining('lavrel-phone'),
+    );
+  });
+
+  it('explains five decisions with why and what was turned down', () => {
+    render(
+      <LanguageProvider initial="es">
+        <Projects />
+      </LanguageProvider>,
+    );
+    expect(screen.getByText('Cómo lo construí')).toBeInTheDocument();
+    expect(screen.getAllByText('Por qué →')).toHaveLength(5);
+    expect(screen.getAllByText('Descartado →')).toHaveLength(5);
+    expect(screen.getByText('Steam primero, el resto como adaptadores')).toBeInTheDocument();
+  });
+});

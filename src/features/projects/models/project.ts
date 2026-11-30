@@ -4,6 +4,9 @@ export type StackGroup = { label: string; items: readonly string[] };
 
 export type Highlight = { title: string; text: string };
 
+/** A choice made while building, why, and what was turned down. */
+export type Decision = { title: string; why: string; dropped: string };
+
 export type Project = {
   slug: string;
   name: string;
@@ -14,6 +17,8 @@ export type Project = {
   stack: readonly StackGroup[];
   stats: readonly { value: string; label: string }[];
   links: readonly ProjectLink[];
+  media: { desktop: string; phone: string };
+  decisions: readonly Decision[];
 };
 
 export type SideProject = { name: string; text: string; href: string };

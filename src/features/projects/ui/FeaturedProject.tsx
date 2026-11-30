@@ -1,11 +1,21 @@
 import { ExternalIcon, GithubIcon } from '@/shared/ui/icons';
 import { Tag } from '@/shared/ui/Tag';
 import type { Project } from '../models/project';
+import { Decisions } from './Decisions';
 import { ProjectMedia } from './ProjectMedia';
 
-type Props = { project: Project; highlightsTitle: string; stackTitle: string };
+type Labels = {
+  highlightsTitle: string;
+  stackTitle: string;
+  decisionsTitle: string;
+  decisionsIntro: string;
+  whyLabel: string;
+  droppedLabel: string;
+};
+type Props = { project: Project; labels: Labels };
 
-export function FeaturedProject({ project, highlightsTitle, stackTitle }: Props) {
+export function FeaturedProject({ project, labels }: Props) {
+  const { highlightsTitle, stackTitle } = labels;
   const [live, ...code] = project.links;
 
   return (
@@ -15,7 +25,7 @@ export function FeaturedProject({ project, highlightsTitle, stackTitle }: Props)
     >
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-center">
         <div className="lg:order-2">
-          <ProjectMedia name={project.name} />
+          <ProjectMedia name={project.name} alt={project.media} />
         </div>
 
         <div>
@@ -97,6 +107,13 @@ export function FeaturedProject({ project, highlightsTitle, stackTitle }: Props)
           </div>
         </div>
       </div>
+      <Decisions
+        title={labels.decisionsTitle}
+        intro={labels.decisionsIntro}
+        whyLabel={labels.whyLabel}
+        droppedLabel={labels.droppedLabel}
+        decisions={project.decisions}
+      />
     </article>
   );
 }

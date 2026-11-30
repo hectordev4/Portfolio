@@ -11,7 +11,7 @@ export function Projects() {
 
   return (
     <Section id="projects" index={index} kicker={t.kicker} title={t.title} intro={t.intro}>
-      <FeaturedProject project={t.featured} highlightsTitle={t.highlightsTitle} stackTitle={t.stackTitle} />
+      <FeaturedProject project={t.featured} labels={t} />
 
       <h3 className="mt-12 font-mono text-sm text-phosphor">{t.alsoTitle}</h3>
       <ul className="mt-4 grid gap-4 sm:grid-cols-2">
