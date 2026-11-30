@@ -10,7 +10,7 @@ The whole site is an old TV: the home screen uses the CRT effect from [tvScreenF
 - **Channels**: every section is a TV channel with its own address (`#/projects`, `#/contact`...). Changing channel slides the page left or right, by channel order; leaving or coming back to the home channel adds a short burst of static; Back and Forward work, and focus moves to the new channel's heading. With `prefers-reduced-motion` the change is instant
 - **CRT first screen**: the [tvScreenFX](https://github.com/hectordev4/tvScreenFX) effect (glow, scanlines, rolling bar, static) as a React component; it stops with `prefers-reduced-motion`
 - **The TV turns on**: every time the home channel appears (on arrival and when coming back), the screen switches on like an old CRT (a dot, a line, then the picture with a flash); never with `prefers-reduced-motion`
-- **Spanish and English**: `?lang=es|en` in the address, then the last choice, then the browser language (Spanish or Catalan → es)
+- **Spanish and English**: `?lang=es|en` in the address, then the last choice, then the browser language (Spanish or Catalan → es). The ES / EN switch is one button: a click anywhere on it flips the language
 - **Hero**: name, role, short pitch, links to GitHub, LinkedIn and email, and an interactive **channel guide**: a terminal that lists the channels (click one) and takes commands (a number such as `2` or `ch 02`, a channel name in Spanish or English, `help` / `ayuda`, `clear`)
 - **Mobile-first**: designed at 390 px, adapted for desktop from 1024 px
 - **About**: the career told as a signal chain (sound, customers, teaching, design, code), each stage with what it gives me today, and the three soft skills backed by something real
