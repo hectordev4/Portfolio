@@ -18,10 +18,10 @@ const renderAt = (hash: string, lang: 'es' | 'en' = 'es') => {
 };
 
 describe('SiteNav', () => {
-  it('lists every channel in the desktop tree, numbered, in the chosen language', () => {
+  it('puts every channel on the desktop remote, numbered, in the chosen language', () => {
     renderAt('#/projects');
-    const [tree] = screen.getAllByRole('navigation', { name: 'Canales' });
-    const links = within(tree!).getAllByRole('link');
+    const remote = screen.getByTestId('desktop-remote');
+    const links = within(remote).getAllByRole('link');
     expect(links.map((a) => a.getAttribute('href'))).toEqual([
       '#/',
       '#/',
@@ -29,16 +29,33 @@ describe('SiteNav', () => {
       '#/experience',
       '#/skills',
       '#/contact',
+      'https://github.com/hectordev4',
+      'https://www.linkedin.com/in/hector-valverde',
+      'mailto:hectordev4.services@gmail.com',
     ]);
-    expect(within(tree!).getByRole('link', { name: '01 Proyectos' })).toHaveAttribute('aria-current', 'page');
+    expect(within(remote).getByRole('link', { name: '01 Proyectos' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+    expect(remote).toHaveTextContent('CH 01 · Proyectos');
+  });
+
+  it('has GitHub, LinkedIn and email keys and changes channel from the desktop remote', async () => {
+    renderAt('#/projects', 'en');
+    const remote = screen.getByTestId('desktop-remote');
+    expect(within(remote).getByRole('link', { name: 'GitHub' })).toHaveAttribute('target', '_blank');
+    expect(within(remote).getByRole('link', { name: 'Send me an email' })).not.toHaveAttribute('target');
+    await userEvent.click(within(remote).getByRole('button', { name: 'Next channel' }));
+    expect(window.location.hash).toBe('#/experience');
   });
 
   it('changes channel with the wooden remote and opens the guide', async () => {
     renderAt('#/projects', 'en');
-    await userEvent.click(screen.getByRole('button', { name: 'Next channel' }));
+    const remote = screen.getByTestId('remote');
+    await userEvent.click(within(remote).getByRole('button', { name: 'Next channel' }));
     expect(window.location.hash).toBe('#/experience');
 
-    await userEvent.click(screen.getByRole('button', { name: /channel guide/i }));
+    await userEvent.click(within(remote).getByRole('button', { name: /channel guide/i }));
     const guide = screen.getByRole('list', { name: 'Channel guide' });
     expect(within(guide).getAllByRole('link')).toHaveLength(ids.length);
   });
@@ -88,7 +105,9 @@ describe('RemoteControl', () => {
     const vibrate = vi.fn();
     Object.defineProperty(navigator, 'vibrate', { value: vibrate, configurable: true });
     renderAt('#/projects', 'en');
-    await userEvent.click(screen.getByRole('button', { name: 'Previous channel' }));
+    await userEvent.click(
+      within(screen.getByTestId('remote')).getByRole('button', { name: 'Previous channel' }),
+    );
     expect(vibrate).toHaveBeenCalled();
     expect(window.location.hash).toBe('#/');
   });
