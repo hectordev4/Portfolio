@@ -8,5 +8,9 @@ export const GRAIN =
 export const CARVED =
   'shadow-[inset_0_2px_4px_rgb(0_0_0/0.85),inset_0_-1px_0_rgb(255_235_215/0.1),0_1px_0_rgb(255_235_215/0.12)]';
 
+/** Black/charcoal cap with a soft top light, for the link keys and the channel switches. */
+export const CHARCOAL =
+  'bg-[radial-gradient(circle_at_40%_30%,#2c2c30,#141416_60%,#0a0a0b)] text-white shadow-[inset_0_-2px_3px_rgb(0_0_0/0.5),0_2px_3px_rgb(0_0_0/0.55),0_0_0_1px_rgb(0_0_0/0.6)]';
+
 /** A short buzz on phones that support it, like pressing a real button. */
 export const tap = () => navigator.vibrate?.(8);

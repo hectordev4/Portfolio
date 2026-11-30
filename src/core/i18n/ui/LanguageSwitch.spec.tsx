@@ -24,4 +24,16 @@ describe('LanguageSwitch', () => {
     await userEvent.click(toggle);
     expect(toggle).toHaveAttribute('data-lang', 'es');
   });
+
+  it('has an analog version for the remote that works the same way', async () => {
+    render(
+      <LanguageProvider initial="en">
+        <LanguageSwitch variant="analog" />
+      </LanguageProvider>,
+    );
+    const toggle = screen.getByRole('button', { name: 'Language: English. Switch to español' });
+    await userEvent.click(screen.getByText('EN'));
+    expect(toggle).toHaveAttribute('data-lang', 'es');
+    expect(document.documentElement.lang).toBe('es');
+  });
 });

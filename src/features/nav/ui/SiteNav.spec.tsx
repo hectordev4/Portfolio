@@ -40,13 +40,16 @@ describe('SiteNav', () => {
     expect(remote).toHaveTextContent('CH 01 · Proyectos');
   });
 
-  it('has GitHub, LinkedIn and email keys and changes channel from the desktop remote', async () => {
+  it('has GitHub, LinkedIn and email keys and no CH knobs on the desktop remote', () => {
     renderAt('#/projects', 'en');
     const remote = screen.getByTestId('desktop-remote');
     expect(within(remote).getByRole('link', { name: 'GitHub' })).toHaveAttribute('target', '_blank');
     expect(within(remote).getByRole('link', { name: 'Send me an email' })).not.toHaveAttribute('target');
-    await userEvent.click(within(remote).getByRole('button', { name: 'Next channel' }));
-    expect(window.location.hash).toBe('#/experience');
+    expect(
+      within(remote)
+        .getAllByRole('button')
+        .map((b) => b.getAttribute('aria-label')),
+    ).toEqual(['Language: English. Switch to español']);
   });
 
   it('changes channel with the wooden remote and opens the guide', async () => {
