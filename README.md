@@ -2,7 +2,9 @@
 
 Personal portfolio of **Hector Valverde Cana**, full-stack developer (Angular · React · TypeScript · Spring Boot) in Barcelona.
 
-The first screen sits inside an old TV, using the CRT effect from [tvScreenFX](https://github.com/hectordev4/tvScreenFX). The rest of the page is a readable dark layout in the same palette.
+The whole site is an old TV: the home screen uses the CRT effect from [tvScreenFX](https://github.com/hectordev4/tvScreenFX), every section is a channel, and changing channel slides the page under a burst of static. The design follows Hector's Mockup-Portfolio file in Figma.
+
+**Channels:** 00 Home · 01 About · 02 Projects · 03 Design · 04 Background · 05 Skills · 06 Contact
 
 ## Features
 - **Channels**: every section is a TV channel with its own address (`#/projects`, `#/contact`...). Changing channel slides the page left or right, by channel order, under a short burst of static; Back and Forward work, and focus moves to the new channel's heading. With `prefers-reduced-motion` the change is instant
@@ -19,7 +21,7 @@ The first screen sits inside an old TV, using the CRT effect from [tvScreenFX](h
 - **Contact**: email with mailto and copy-to-clipboard, LinkedIn, GitHub; footer
 - **CV download**: the Full-Stack CV as a PDF in the page's language (Spanish or English), from the hero, the Contact channel and the guide's `cv` command. The PDFs are exported from the Figma CVs with a text layer, so their text can be searched and copied
 - **Channel controls**: on desktop, the `.dev |` tree from the Mockup-Portfolio design (purple branches, numbered channels, language switch); on phones, a bar with channel down, the channel guide and channel up. Arrow keys, the TV-remote ChannelUp / ChannelDown keys and a sideways swipe also change channel; an on-screen label shows "CH 01 PROJECTS" for a moment after each switch
-- **Accessible**: one h1, labelled sections, skip link, visible focus, 44–56 px touch targets
+- **Accessible**: one h1, labelled sections, skip link, visible focus, 44–56 px touch targets, the new channel announced and focused, every animation off with `prefers-reduced-motion`
 - **No third-party requests**: fonts self-hosted with Fontsource, icons as inline SVG
 - **Share previews**: meta description, Open Graph tags and a 1200×630 image of the TV home screen (`public/og.jpg`)
 
@@ -47,7 +49,7 @@ src/
   app/            App: providers and the channel line-up (app/channels.tsx)
   core/channels/  channel line-up, hash routing, the slide and static transition
   core/i18n/      language detection, provider, hooks, ES/EN switch
-  features/       one folder per section of the page
+  features/       one folder per channel, plus the CRT screen and the nav
     crt/          TvScreen: the tvScreenFX layers as a React component
     hero/         first screen and the channel guide terminal
     about/        the career as a signal chain
@@ -57,11 +59,13 @@ src/
     skills/       mixing desk: faders, VU meters, soft skills
     contact/      contact card and footer
     nav/          channel tree (desktop), channel bar (phones), keys, swipe, on-screen label
-  shared/         pieces used by several features (profile data, icons, Section, Tag)
+  shared/         pieces used by several features (profile data, icons, Section, Tag, CvLink)
   styles/         global CSS and theme tokens
 ```
 
 ## Editing content
+The channel line-up (order and numbers) is in `src/app/channels.tsx`.
+
 Text lives in `src/features/*/data/*.content.ts`, written once in Spanish (`es`) and once in English (`en`). TypeScript checks that both languages have every field.
 
 Lavrel captures live in `src/features/projects/assets/` (WebP); replace the files to update them. Their descriptions (alt text) are in `projects.content.ts`.
@@ -76,7 +80,9 @@ To update a CV, replace `public/cv/hector-valverde-cv-es.pdf` or `-en.pdf`.
 ## Changelog
 ### 0.1.0
 - Rebuilt in React + TypeScript with feature folders, Tailwind 4 and Vitest
-- tvScreenFX as the first screen; Spanish and English
-- Hero, Lavrel (plus HAMD and this repo), experience and education, skills, contact
-- Scroll-aware navigation (tab bar on phones, top bar on desktop)
-- CI on GitHub Actions; meta and share tags
+- The site as a TV: every section a channel with its own address, a slide and a burst of static between channels, and the screen switching on when the site opens
+- Channel controls: the `.dev |` tree on desktop, a channel bar on phones, arrow keys, swipe and an on-screen channel label
+- Home: tvScreenFX, an interactive channel guide, CV download
+- Channels: About (a signal chain from sound to code), Projects (real Lavrel captures and five decisions from its wiki, plus HAMD), Design (Figma process), Background, Skills (a mixing desk with faders and VU meters), Contact
+- Spanish and English throughout, with the Full-Stack CV in each language
+- CI on GitHub Actions; meta tags and a share image
