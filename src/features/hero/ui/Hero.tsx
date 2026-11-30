@@ -88,7 +88,7 @@ export function Hero() {
           </div>
 
           <a
-            href="#/projects"
+            href="#/about"
             className="mx-auto inline-flex items-center gap-2 font-mono text-xs text-phosphor-soft/70 hover:text-phosphor"
           >
             <ArrowDownIcon size={16} className="crt-bob -rotate-90" />

@@ -13,7 +13,7 @@ describe('App', () => {
   });
 
   it('has a channel for every section, in order', () => {
-    expect(CHANNEL_IDS).toEqual(['home', 'projects', 'experience', 'skills', 'contact']);
+    expect(CHANNEL_IDS).toEqual(['home', 'about', 'projects', 'experience', 'skills', 'contact']);
   });
 
   it('tunes in to the channel in the address', () => {

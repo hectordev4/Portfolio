@@ -11,6 +11,7 @@ The first screen sits inside an old TV, using the CRT effect from [tvScreenFX](h
 - **Spanish and English**: `?lang=es|en` in the address, then the last choice, then the browser language (Spanish or Catalan → es)
 - **Hero**: name, role, short pitch, links to GitHub, LinkedIn and email, and an interactive **channel guide**: a terminal that lists the channels (click one) and takes commands (a number such as `2` or `ch 02`, a channel name in Spanish or English, `help` / `ayuda`, `clear`)
 - **Mobile-first**: designed at 390 px, adapted for desktop from 1024 px
+- **About**: the career told as a signal chain (sound, customers, teaching, design, code), each stage with what it gives me today, and the three soft skills backed by something real
 - **Featured project**: Lavrel, with the live app, both repositories, highlights and stack; below it, HAMD (Movies-Hector-Albert, a team movie app in Angular) and this repo
 - **Experience and education**: two timelines, with the same wording as the CVs
 - **Skills**: grouped by area (the CV keywords), soft skills and languages with their level
@@ -47,6 +48,7 @@ src/
   features/       one folder per section of the page
     crt/          TvScreen: the tvScreenFX layers as a React component
     hero/         first screen and the channel guide terminal
+    about/        the career as a signal chain
     projects/     Lavrel and other repositories
     experience/   education and work timelines
     skills/       skills by area, soft skills, languages

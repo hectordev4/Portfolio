@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import type { ChannelId } from '@/core/channels';
+import { About } from '@/features/about';
 import { Contact } from '@/features/contact';
 import { Experience } from '@/features/experience';
 import { Hero } from '@/features/hero';
@@ -9,6 +10,7 @@ import { Skills } from '@/features/skills';
 /** The channel line-up, in order: the order decides the numbers and the slide direction. */
 export const LINEUP: readonly { id: ChannelId; render: () => ReactNode }[] = [
   { id: 'home', render: () => <Hero /> },
+  { id: 'about', render: () => <About /> },
   { id: 'projects', render: () => <Projects /> },
   { id: 'experience', render: () => <Experience /> },
   { id: 'skills', render: () => <Skills /> },
