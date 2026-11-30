@@ -12,7 +12,7 @@ The first screen sits inside an old TV, using the CRT effect from [tvScreenFX](h
 - **Hero**: name, role, short pitch, links to GitHub, LinkedIn and email, and an interactive **channel guide**: a terminal that lists the channels (click one) and takes commands (a number such as `2` or `ch 02`, a channel name in Spanish or English, `help` / `ayuda`, `clear`)
 - **Mobile-first**: designed at 390 px, adapted for desktop from 1024 px
 - **About**: the career told as a signal chain (sound, customers, teaching, design, code), each stage with what it gives me today, and the three soft skills backed by something real
-- **Featured project**: Lavrel, with the live app, both repositories, highlights and stack; below it, HAMD (Movies-Hector-Albert, a team movie app in Angular) and this repo
+- **Featured project**: Lavrel, with real captures of the live app (desktop and phone), the live app and both repositories, highlights, stack, and **How I built it**: five decisions from the project wiki, each with why and what was turned down; below it, HAMD (Movies-Hector-Albert, a team movie app in Angular) and this repo
 - **Experience and education**: two timelines, with the same wording as the CVs
 - **Skills**: grouped by area (the CV keywords), soft skills and languages with their level
 - **Contact**: email with mailto and copy-to-clipboard, LinkedIn, GitHub; footer
@@ -61,7 +61,7 @@ src/
 ## Editing content
 Text lives in `src/features/*/data/*.content.ts`, written once in Spanish (`es`) and once in English (`en`). TypeScript checks that both languages have every field.
 
-Lavrel screenshots: `ProjectMedia` accepts `screenshots={{ phone, desktop }}`; until then it shows Lavrel's logo.
+Lavrel captures live in `src/features/projects/assets/` (WebP); replace the files to update them. Their descriptions (alt text) are in `projects.content.ts`.
 
 ## Deploy
 Static site: `npm run build` and serve `dist/`. On Vercel, import the repository; the Vite preset needs no settings.

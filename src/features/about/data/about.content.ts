@@ -120,7 +120,7 @@ export const aboutContent: Localized<AboutContent> = {
     bringTitle: 'What I bring to a team',
     bring: [
       { skill: 'Team leadership', proof: 'Years in charge of groups of up to 25 students.' },
-      { skill: 'Teamwork', proof: "My Fest2Fun internship, and HAMD, an app built by two." },
+      { skill: 'Teamwork', proof: 'My Fest2Fun internship, and HAMD, an app built by two.' },
       { skill: 'Problem-solving', proof: 'From a live concert to syncing Steam in Lavrel.' },
     ],
   },

@@ -8,6 +8,10 @@ export type ProjectsContent = {
   featured: Project;
   highlightsTitle: string;
   stackTitle: string;
+  decisionsTitle: string;
+  decisionsIntro: string;
+  whyLabel: string;
+  droppedLabel: string;
   alsoTitle: string;
   also: readonly SideProject[];
 };
@@ -73,6 +77,39 @@ export const projectsContent: Localized<ProjectsContent> = {
         { value: '2', label: 'repositorios' },
         { value: '1', label: 'desarrollador' },
       ],
+      media: {
+        desktop:
+          'Lavrel en escritorio: inicio con logros totales, juegos fijados con su progreso y desbloqueos recientes',
+        phone: 'Lavrel en el móvil: inicio con los totales de logros y los juegos fijados',
+      },
+      decisions: [
+        {
+          title: 'Steam primero, el resto como adaptadores',
+          why: 'Steam tiene una API oficial, gratuita y con clave. Xbox no tiene API oficial para terceros y PlayStation solo permite un token que da acceso total a la cuenta. Cada plataforma es un adaptador: añadir una no obliga a reescribir nada.',
+          dropped: 'Sincronizar todas las plataformas desde el primer día.',
+        },
+        {
+          title: 'Arquitectura hexagonal por funcionalidad',
+          why: 'Cada funcionalidad es independiente y los proveedores (Steam, Firebase, Cloudflare) quedan detrás de puertos que se pueden cambiar. Flyway es el dueño del esquema y los tests de persistencia corren sobre PostgreSQL real con Testcontainers.',
+          dropped:
+            'Capas por tipo técnico, dejar que Hibernate cree las tablas y una base de datos en memoria (H2) para los tests.',
+        },
+        {
+          title: 'Una IA que cita sus fuentes y cuesta 0 €',
+          why: 'El asistente vive dentro del backend y usa el plan gratuito de Cloudflare Workers AI. Solo se apoya en wikis CC BY-SA, y el backend comprueba la licencia de cada wiki antes de aprobarla.',
+          dropped: 'Un servicio aparte en Node.js, un modelo de pago y copiar guías de otras webs.',
+        },
+        {
+          title: 'Privado por defecto',
+          why: 'Los perfiles públicos son opcionales, cada dato tiene su propio interruptor y los jugadores nuevos reciben un nombre aleatorio, para no filtrar el de Google. Borrar la cuenta lo borra todo (RGPD).',
+          dropped: 'Perfiles públicos por defecto y usar el nombre de la cuenta de Google.',
+        },
+        {
+          title: 'Un solo código para móvil, escritorio y Play Store',
+          why: 'Diseño responsive con su versión de escritorio a partir de 1024 px, y la misma web como PWA dentro de una Trusted Web Activity: cada despliegue en Vercel actualiza todas las versiones.',
+          dropped: 'Una app de escritorio aparte y Capacitor, que obliga a actualizar desde la tienda.',
+        },
+      ],
       links: [
         { kind: 'live', label: 'Abrir la app', href: LINKS.live },
         { kind: 'code', label: 'Código frontend', href: LINKS.frontend },
@@ -80,6 +117,10 @@ export const projectsContent: Localized<ProjectsContent> = {
       ],
     },
     highlightsTitle: 'Lo más destacado',
+    decisionsTitle: 'Cómo lo construí',
+    decisionsIntro: 'Cinco decisiones de la wiki del proyecto, con su porqué y lo que descarté.',
+    whyLabel: 'Por qué →',
+    droppedLabel: 'Descartado →',
     stackTitle: 'Tecnologías',
     alsoTitle: 'También',
     also: [
@@ -134,6 +175,39 @@ export const projectsContent: Localized<ProjectsContent> = {
         { value: '2', label: 'repositories' },
         { value: '1', label: 'developer' },
       ],
+      media: {
+        desktop:
+          'Lavrel on desktop: home with achievement totals, pinned games with their progress and recent unlocks',
+        phone: 'Lavrel on a phone: home with achievement totals and pinned games',
+      },
+      decisions: [
+        {
+          title: 'Steam first, every other platform as an adapter',
+          why: "Steam has an official, free, key-based API. Xbox has no official API for third parties, and PlayStation only allows a token with full access to the account. Each platform is an adapter, so adding one doesn't mean rewriting anything.",
+          dropped: 'Syncing every platform from day one.',
+        },
+        {
+          title: 'Hexagonal architecture, by feature',
+          why: 'Each feature stands alone, and providers (Steam, Firebase, Cloudflare) sit behind ports that can be swapped. Flyway owns the schema, and persistence tests run on a real PostgreSQL with Testcontainers.',
+          dropped:
+            'Layers by technical type, letting Hibernate create the tables, and an in-memory database (H2) for tests.',
+        },
+        {
+          title: 'An AI that cites its sources and costs €0',
+          why: "The assistant lives inside the backend and runs on Cloudflare Workers AI's free plan. It only draws on CC BY-SA wikis, and the backend checks each wiki's license before approving it.",
+          dropped: 'A separate Node.js service, a paid model, and copying guides from other sites.',
+        },
+        {
+          title: 'Private by default',
+          why: "Public profiles are opt-in, every detail has its own switch, and new players get a random name so their Google name doesn't leak. Deleting the account deletes everything (GDPR).",
+          dropped: "Public profiles by default, and using the Google account's name.",
+        },
+        {
+          title: 'One codebase for phone, desktop and the Play Store',
+          why: 'A responsive design with its own desktop layout from 1024 px, and the same site as a PWA inside a Trusted Web Activity: every Vercel deploy updates every version.',
+          dropped: 'A separate desktop app, and Capacitor, which needs store updates.',
+        },
+      ],
       links: [
         { kind: 'live', label: 'Open the app', href: LINKS.live },
         { kind: 'code', label: 'Frontend code', href: LINKS.frontend },
@@ -141,6 +215,10 @@ export const projectsContent: Localized<ProjectsContent> = {
       ],
     },
     highlightsTitle: 'Highlights',
+    decisionsTitle: 'How I built it',
+    decisionsIntro: 'Five decisions from the project wiki, with the reason and what I turned down.',
+    whyLabel: 'Why →',
+    droppedLabel: 'Turned down →',
     stackTitle: 'Stack',
     alsoTitle: 'Also',
     also: [
