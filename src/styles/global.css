@@ -11,6 +11,9 @@
   --color-phosphor-soft: #85f17e;
   --color-ink: #e6ebf2;
   --color-ink-muted: #9fadc4;
+  /* Purple branch lines from the Mockup-Portfolio design */
+  --color-violet: #a35cd6;
+  --color-violet-soft: #c99ae8;
 
   --font-mono: 'Oxygen Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-sans: 'DM Sans Variable', ui-sans-serif, system-ui, sans-serif;
@@ -59,11 +62,34 @@
   .crt-bob {
     animation: crt-bob 2s ease-in-out infinite;
   }
+  /* On-screen channel label: shows, holds, fades */
+  .crt-osd {
+    animation:
+      crt-osd 1.8s steps(1, end) both,
+      crt-osd-fade 1.8s ease-in both;
+  }
 }
 
 @keyframes crt-blink {
   50% {
     opacity: 0;
+  }
+}
+@keyframes crt-osd-fade {
+  0%,
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes crt-osd {
+  0% {
+    visibility: visible;
+  }
+  100% {
+    visibility: hidden;
   }
 }
 @keyframes crt-bob {
@@ -76,5 +102,8 @@
   .crt-caret,
   .crt-bob {
     animation: none;
+  }
+  .crt-osd {
+    animation: crt-osd 1.8s steps(1, end) both;
   }
 }

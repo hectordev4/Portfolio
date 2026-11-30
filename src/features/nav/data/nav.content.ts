@@ -1,24 +1,46 @@
+import type { ChannelId } from '@/core/channels';
 import type { Localized } from '@/core/i18n';
 
-export type NavItem = { id: 'projects' | 'experience' | 'skills' | 'contact'; label: string };
+export type NavContent = {
+  label: string;
+  channels: Record<ChannelId, string>;
+  previous: string;
+  next: string;
+  guide: string;
+  close: string;
+};
 
-export const navContent: Localized<{ label: string; items: readonly NavItem[] }> = {
+export const navContent: Localized<NavContent> = {
   es: {
-    label: 'Secciones',
-    items: [
-      { id: 'projects', label: 'Proyectos' },
-      { id: 'experience', label: 'Trayectoria' },
-      { id: 'skills', label: 'Skills' },
-      { id: 'contact', label: 'Contacto' },
-    ],
+    label: 'Canales',
+    channels: {
+      home: 'Inicio',
+      about: 'Sobre mí',
+      projects: 'Proyectos',
+      design: 'Diseño',
+      experience: 'Trayectoria',
+      skills: 'Skills',
+      contact: 'Contacto',
+    },
+    previous: 'Canal anterior',
+    next: 'Canal siguiente',
+    guide: 'Guía de canales',
+    close: 'Cerrar la guía',
   },
   en: {
-    label: 'Sections',
-    items: [
-      { id: 'projects', label: 'Projects' },
-      { id: 'experience', label: 'Background' },
-      { id: 'skills', label: 'Skills' },
-      { id: 'contact', label: 'Contact' },
-    ],
+    label: 'Channels',
+    channels: {
+      home: 'Home',
+      about: 'About',
+      projects: 'Projects',
+      design: 'Design',
+      experience: 'Background',
+      skills: 'Skills',
+      contact: 'Contact',
+    },
+    previous: 'Previous channel',
+    next: 'Next channel',
+    guide: 'Channel guide',
+    close: 'Close the guide',
   },
 };

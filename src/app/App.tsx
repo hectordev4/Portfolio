@@ -22,10 +22,12 @@ export function App() {
           Skip to content
         </a>
         <SiteNav />
-        <main id="content" tabIndex={-1} className="outline-none">
+        <main id="content" tabIndex={-1} className="outline-none lg:pl-60">
           <ChannelDeck render={renderChannel} />
         </main>
-        <Footer />
+        <div className="lg:pl-60">
+          <Footer />
+        </div>
       </ChannelProvider>
     </LanguageProvider>
   );

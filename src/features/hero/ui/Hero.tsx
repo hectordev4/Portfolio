@@ -23,7 +23,7 @@ export function Hero() {
               {PROFILE.handle}
               <span className="crt-caret" aria-hidden="true" />
             </a>
-            <LanguageSwitch />
+            <LanguageSwitch className="lg:hidden" />
           </div>
 
           <div className="my-auto grid items-center gap-12 py-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,32rem)]">
