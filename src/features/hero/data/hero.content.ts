@@ -21,7 +21,7 @@ export const heroContent: Localized<HeroContent> = {
     status: 'Disponible para trabajar',
     primaryCta: 'Ver proyecto',
     secondaryCta: 'Contacto',
-    scroll: 'Seguir bajando',
+    scroll: 'Siguiente canal',
   },
   en: {
     prompt: 'whoami',
@@ -32,6 +32,6 @@ export const heroContent: Localized<HeroContent> = {
     status: 'Open to work',
     primaryCta: 'See project',
     secondaryCta: 'Contact',
-    scroll: 'Scroll down',
+    scroll: 'Next channel',
   },
 };

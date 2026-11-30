@@ -3,7 +3,7 @@ import { TvScreen } from '@/features/crt';
 import { PROFILE } from '@/shared/data/profile';
 import { ArrowDownIcon, GithubIcon, LinkedinIcon, MailIcon, PinIcon } from '@/shared/ui/icons';
 import { heroContent } from '../data/hero.content';
-import { StackTerminal } from './StackTerminal';
+import { ChannelGuide } from './ChannelGuide';
 
 const socials = [
   { href: PROFILE.github, label: 'GitHub', Icon: GithubIcon },
@@ -84,14 +84,14 @@ export function Hero() {
               </ul>
             </div>
 
-            <StackTerminal className="hidden lg:block" />
+            <ChannelGuide />
           </div>
 
           <a
             href="#/projects"
             className="mx-auto inline-flex items-center gap-2 font-mono text-xs text-phosphor-soft/70 hover:text-phosphor"
           >
-            <ArrowDownIcon size={16} className="crt-bob" />
+            <ArrowDownIcon size={16} className="crt-bob -rotate-90" />
             {t.scroll}
           </a>
         </div>

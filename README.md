@@ -9,7 +9,7 @@ The first screen sits inside an old TV, using the CRT effect from [tvScreenFX](h
 - **CRT first screen**: the [tvScreenFX](https://github.com/hectordev4/tvScreenFX) effect (glow, scanlines, rolling bar, static) as a React component; it stops with `prefers-reduced-motion`
 - **The TV turns on**: on the first visit the screen switches on like an old CRT (a dot, a line, then the picture with a flash). It plays once per visit and never with `prefers-reduced-motion`
 - **Spanish and English**: `?lang=es|en` in the address, then the last choice, then the browser language (Spanish or Catalan → es)
-- **Hero**: name, role, short pitch, links to GitHub, LinkedIn and email; on desktop, a terminal with the stack written as code
+- **Hero**: name, role, short pitch, links to GitHub, LinkedIn and email, and an interactive **channel guide**: a terminal that lists the channels (click one) and takes commands (a number such as `2` or `ch 02`, a channel name in Spanish or English, `help` / `ayuda`, `clear`)
 - **Mobile-first**: designed at 390 px, adapted for desktop from 1024 px
 - **Featured project**: Lavrel, with the live app, both repositories, highlights and stack; below it, HAMD (Movies-Hector-Albert, a team movie app in Angular) and this repo
 - **Experience and education**: two timelines, with the same wording as the CVs
@@ -46,7 +46,7 @@ src/
   core/i18n/      language detection, provider, hooks, ES/EN switch
   features/       one folder per section of the page
     crt/          TvScreen: the tvScreenFX layers as a React component
-    hero/         first screen and the desktop stack terminal
+    hero/         first screen and the channel guide terminal
     projects/     Lavrel and other repositories
     experience/   education and work timelines
     skills/       skills by area, soft skills, languages
