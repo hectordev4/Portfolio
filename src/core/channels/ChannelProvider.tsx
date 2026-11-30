@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { channelFromHash, hashFor, prefersReducedMotion, type ChannelId, type Direction } from './channels';
 import { ChannelContext } from './context';
 
-/** How long the slide and the static burst last, in ms. */
+/** How long the slide (and, to or from home, the static burst) lasts, in ms. */
 export const SWITCH_MS = 450;
 
 type Props = { ids: readonly ChannelId[]; children: ReactNode };
@@ -12,6 +12,7 @@ export function ChannelProvider({ ids, children }: Props) {
   const [current, setCurrent] = useState<ChannelId>(() => channelFromHash(window.location.hash, ids));
   const [previous, setPrevious] = useState<ChannelId | null>(null);
   const [direction, setDirection] = useState<Direction>(1);
+  const [withStatic, setWithStatic] = useState(false);
   const currentRef = useRef(current);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
@@ -24,11 +25,12 @@ export function ChannelProvider({ ids, children }: Props) {
       setCurrent(next);
       window.scrollTo({ top: 0 });
       clearTimeout(timer.current);
-      // The slide and the static only when leaving or coming back to the home channel
-      if (prefersReducedMotion() || (from !== 'home' && next !== 'home')) {
+      if (prefersReducedMotion()) {
         setPrevious(null);
         return;
       }
+      // Every switch slides; the static burst only when leaving or coming back to home
+      setWithStatic(from === 'home' || next === 'home');
       setPrevious(from);
       timer.current = setTimeout(() => setPrevious(null), SWITCH_MS);
     },
@@ -62,8 +64,8 @@ export function ChannelProvider({ ids, children }: Props) {
   );
 
   const value = useMemo(
-    () => ({ ids, current, previous, direction, goTo, step }),
-    [ids, current, previous, direction, goTo, step],
+    () => ({ ids, current, previous, direction, withStatic, goTo, step }),
+    [ids, current, previous, direction, withStatic, goTo, step],
   );
   return <ChannelContext.Provider value={value}>{children}</ChannelContext.Provider>;
 }

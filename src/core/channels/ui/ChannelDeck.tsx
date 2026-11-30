@@ -8,11 +8,11 @@ import styles from './ChannelDeck.module.css';
 type Props = { render: (id: ChannelId) => ReactNode };
 
 /**
- * Shows the current channel. While switching, the old one slides out, the new one slides in
- * (left or right, by channel order) under a short burst of static.
+ * Shows the current channel. While switching, the old one slides out and the new one slides in
+ * (left or right, by channel order); leaving or returning to home adds a short burst of static.
  */
 export function ChannelDeck({ render }: Props) {
-  const { current, previous, direction } = useChannels();
+  const { current, previous, direction, withStatic } = useChannels();
   const live = useRef<HTMLDivElement>(null);
   const first = useRef(true);
 
@@ -42,7 +42,9 @@ export function ChannelDeck({ render }: Props) {
       <div key={current} ref={live} className={`${styles.layer} ${enter}`} data-channel={current}>
         {render(current)}
       </div>
-      {previous && <div className={styles.static} aria-hidden="true" data-testid="channel-static" />}
+      {previous && withStatic && (
+        <div className={styles.static} aria-hidden="true" data-testid="channel-static" />
+      )}
     </div>
   );
 }
