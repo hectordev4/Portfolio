@@ -33,7 +33,7 @@ describe('SiteNav', () => {
     expect(within(tree!).getByRole('link', { name: '01 Proyectos' })).toHaveAttribute('aria-current', 'page');
   });
 
-  it('changes channel with the phone bar and opens the guide', async () => {
+  it('changes channel with the wooden remote and opens the guide', async () => {
     renderAt('#/projects', 'en');
     await userEvent.click(screen.getByRole('button', { name: 'Next channel' }));
     expect(window.location.hash).toBe('#/experience');
@@ -66,5 +66,30 @@ describe('SiteNav', () => {
       fireEvent.touchEnd(document.body, { changedTouches: [{ clientX: 120, clientY: 410 }] });
     });
     expect(window.location.hash).toBe('#/contact');
+  });
+});
+
+describe('RemoteControl', () => {
+  it('puts the guide first, then channel down and channel up', () => {
+    renderAt('#/projects', 'en');
+    const remote = screen.getByTestId('remote');
+    const names = within(remote)
+      .getAllByRole('button')
+      .map((b) => b.getAttribute('aria-label'));
+    expect(names).toEqual(['Channel guide: CH 01 Projects', 'Previous channel', 'Next channel']);
+  });
+
+  it('shows the current channel on its display', () => {
+    renderAt('#/contact', 'en');
+    expect(screen.getByTestId('remote')).toHaveTextContent('CH 04 · Contact');
+  });
+
+  it('buzzes on phones that can', async () => {
+    const vibrate = vi.fn();
+    Object.defineProperty(navigator, 'vibrate', { value: vibrate, configurable: true });
+    renderAt('#/projects', 'en');
+    await userEvent.click(screen.getByRole('button', { name: 'Previous channel' }));
+    expect(vibrate).toHaveBeenCalled();
+    expect(window.location.hash).toBe('#/');
   });
 });

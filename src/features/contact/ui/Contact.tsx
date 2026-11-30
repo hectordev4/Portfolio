@@ -79,7 +79,7 @@ export function Contact() {
 export function Footer() {
   const t = useLocalized(contactContent);
   return (
-    <footer className="border-t border-slate-line/60 px-5 pt-8 pb-32 font-mono text-xs text-ink-muted sm:px-8 lg:pb-10">
+    <footer className="border-t border-slate-line/60 px-5 pt-8 pb-28 font-mono text-xs text-ink-muted sm:px-8 lg:pb-10">
       <div className="mx-auto flex max-w-6xl flex-col gap-2 sm:flex-row sm:justify-between">
         <p>
           © {new Date().getFullYear()} {PROFILE.name}
