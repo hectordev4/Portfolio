@@ -9,6 +9,7 @@ The first screen sits inside an old TV, using the CRT effect from [tvScreenFX](h
 - **Spanish and English**: `?lang=es|en` in the address, then the last choice, then the browser language (Spanish or Catalan → es)
 - **Hero**: name, role, short pitch, links to GitHub, LinkedIn and email; on desktop, a terminal with the stack written as code
 - **Mobile-first**: designed at 390 px, adapted for desktop from 1024 px
+- **Featured project**: Lavrel, with the live app, both repositories, highlights and stack; tvScreenFX and this repo below
 
 ## Stack
 - React 19 + TypeScript (strict, `noUncheckedIndexedAccess`), Vite
@@ -35,9 +36,12 @@ src/
   features/       one folder per section of the page
     crt/          TvScreen: the tvScreenFX layers as a React component
     hero/         first screen and the desktop stack terminal
+    projects/     Lavrel and other repositories
   shared/         pieces used by several features (profile data, icons, Section, Tag, hooks)
   styles/         global CSS and theme tokens
 ```
 
 ## Editing content
 Text lives in `src/features/*/data/*.content.ts`, written once in Spanish (`es`) and once in English (`en`). TypeScript checks that both languages have every field.
+
+Lavrel screenshots: `ProjectMedia` accepts `screenshots={{ phone, desktop }}`; until then it shows Lavrel's logo.
