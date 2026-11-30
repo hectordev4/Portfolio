@@ -1,3 +1,4 @@
+import { useChannelNumber } from '@/core/channels';
 import { useLocalized } from '@/core/i18n';
 import { Section } from '@/shared/ui/Section';
 import { GithubIcon } from '@/shared/ui/icons';
@@ -6,9 +7,10 @@ import { FeaturedProject } from './FeaturedProject';
 
 export function Projects() {
   const t = useLocalized(projectsContent);
+  const index = useChannelNumber('projects');
 
   return (
-    <Section id="projects" index="01" kicker={t.kicker} title={t.title} intro={t.intro}>
+    <Section id="projects" index={index} kicker={t.kicker} title={t.title} intro={t.intro}>
       <FeaturedProject project={t.featured} highlightsTitle={t.highlightsTitle} stackTitle={t.stackTitle} />
 
       <h3 className="mt-12 font-mono text-sm text-phosphor">{t.alsoTitle}</h3>
