@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import type { ChannelId } from '@/core/channels';
 import { About } from '@/features/about';
 import { Contact } from '@/features/contact';
+import { Design } from '@/features/design';
 import { Experience } from '@/features/experience';
 import { Hero } from '@/features/hero';
 import { Projects } from '@/features/projects';
@@ -12,6 +13,7 @@ export const LINEUP: readonly { id: ChannelId; render: () => ReactNode }[] = [
   { id: 'home', render: () => <Hero /> },
   { id: 'about', render: () => <About /> },
   { id: 'projects', render: () => <Projects /> },
+  { id: 'design', render: () => <Design /> },
   { id: 'experience', render: () => <Experience /> },
   { id: 'skills', render: () => <Skills /> },
   { id: 'contact', render: () => <Contact /> },

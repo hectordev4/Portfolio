@@ -13,6 +13,7 @@ The first screen sits inside an old TV, using the CRT effect from [tvScreenFX](h
 - **Mobile-first**: designed at 390 px, adapted for desktop from 1024 px
 - **About**: the career told as a signal chain (sound, customers, teaching, design, code), each stage with what it gives me today, and the three soft skills backed by something real
 - **Featured project**: Lavrel, with real captures of the live app (desktop and phone), the live app and both repositories, highlights, stack, and **How I built it**: five decisions from the project wiki, each with why and what was turned down; below it, HAMD (Movies-Hector-Albert, a team movie app in Angular) and this repo
+- **Design**: the Figma process in three cases (Lavrel: brand, phone and desktop mockups; the MapPigall landing page: wireframe to high fidelity; this portfolio's own mockup), each image described and linked at full size; the steps scroll sideways on phones
 - **Experience and education**: two timelines, with the same wording as the CVs
 - **Skills**: grouped by area (the CV keywords), soft skills and languages with their level
 - **Contact**: email with mailto and copy-to-clipboard, LinkedIn, GitHub; footer
@@ -50,6 +51,7 @@ src/
     hero/         first screen and the channel guide terminal
     about/        the career as a signal chain
     projects/     Lavrel and other repositories
+    design/       Figma process: Lavrel, MapPigall landing page, this portfolio
     experience/   education and work timelines
     skills/       skills by area, soft skills, languages
     contact/      contact card and footer
