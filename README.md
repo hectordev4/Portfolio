@@ -7,11 +7,13 @@ The first screen sits inside an old TV, using the CRT effect from [tvScreenFX](h
 ## Features
 - **CRT first screen**: the [tvScreenFX](https://github.com/hectordev4/tvScreenFX) effect (glow, scanlines, rolling bar, static) as a React component; it stops with `prefers-reduced-motion`
 - **Spanish and English**: `?lang=es|en` in the address, then the last choice, then the browser language (Spanish or Catalan → es)
+- **Hero**: name, role, short pitch, links to GitHub, LinkedIn and email; on desktop, a terminal with the stack written as code
+- **Mobile-first**: designed at 390 px, adapted for desktop from 1024 px
 
 ## Stack
 - React 19 + TypeScript (strict, `noUncheckedIndexedAccess`), Vite
 - Tailwind CSS 4 (theme tokens in `src/styles/global.css`)
-- Vitest + Testing Library (jsdom), ESLint (typescript-eslint)
+- Vitest + Testing Library (jsdom), ESLint (typescript-eslint), Prettier
 
 ## Scripts
 | Command | What it does |
@@ -21,6 +23,7 @@ The first screen sits inside an old TV, using the CRT effect from [tvScreenFX](h
 | `npm run typecheck` | Type-check only |
 | `npm test` | Unit tests (Vitest) |
 | `npm run lint` | ESLint |
+| `npm run format` | Prettier |
 
 ## Structure
 Feature folders, imported one way only: `app` → `features` → `shared` / `core`. Each feature keeps its content per language in `data/`, its types in `models/` and its components (with their specs) in `ui/`, and exposes only an `index.ts`.
@@ -31,6 +34,7 @@ src/
   core/i18n/      language detection, provider, hooks, ES/EN switch
   features/       one folder per section of the page
     crt/          TvScreen: the tvScreenFX layers as a React component
+    hero/         first screen and the desktop stack terminal
   shared/         pieces used by several features (profile data, icons, Section, Tag, hooks)
   styles/         global CSS and theme tokens
 ```

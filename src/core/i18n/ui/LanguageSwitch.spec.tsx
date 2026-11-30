@@ -5,7 +5,11 @@ import { LanguageSwitch } from './LanguageSwitch';
 
 describe('LanguageSwitch', () => {
   it('marks the current language and switches on click', async () => {
-    render(<LanguageProvider initial="es"><LanguageSwitch /></LanguageProvider>);
+    render(
+      <LanguageProvider initial="es">
+        <LanguageSwitch />
+      </LanguageProvider>,
+    );
     const es = screen.getByRole('button', { name: 'Español' });
     const en = screen.getByRole('button', { name: 'English' });
     expect(es).toHaveAttribute('aria-pressed', 'true');
