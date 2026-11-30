@@ -2,6 +2,7 @@ import { LanguageProvider } from '@/core/i18n';
 import { Experience } from '@/features/experience';
 import { Hero } from '@/features/hero';
 import { Projects } from '@/features/projects';
+import { Skills } from '@/features/skills';
 
 export function App() {
   return (
@@ -10,6 +11,7 @@ export function App() {
       <main id="content">
         <Projects />
         <Experience />
+        <Skills />
       </main>
     </LanguageProvider>
   );
