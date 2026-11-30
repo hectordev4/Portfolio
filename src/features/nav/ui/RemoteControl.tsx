@@ -5,52 +5,42 @@ import type { NavContent } from '../data/nav.content';
 /** A short buzz on phones that support it, like pressing a real button. */
 const tap = () => navigator.vibrate?.(8);
 
-function Knob({
-  label,
-  caption,
-  big = false,
-  onPress,
-  ...aria
-}: {
-  label: string;
-  caption: string;
-  big?: boolean;
-  onPress: () => void;
-  'aria-expanded'?: boolean;
-  'aria-controls'?: string;
-}) {
+/** Three lines cut into the wood: the guide button. */
+function CarvedLines() {
   return (
-    <div className="flex flex-col items-center gap-1">
-      <button
-        type="button"
-        aria-label={label}
-        onClick={() => {
-          tap();
-          onPress();
-        }}
-        {...aria}
-        className={`grid place-items-center rounded-full bg-[#3b2410] shadow-[inset_0_2px_4px_rgb(0_0_0/0.7),0_1px_0_rgb(255_255_255/0.15)] transition active:scale-95 ${
-          big ? 'size-[4.5rem]' : 'size-16'
-        }`}
-      >
+    <span aria-hidden="true" className="flex w-5 flex-col gap-[5px]">
+      {[0, 1, 2].map((i) => (
         <span
-          className={`block rounded-full border border-black/40 shadow-[inset_0_-3px_6px_rgb(0_0_0/0.35),inset_0_3px_6px_rgb(255_255_255/0.35),0_2px_3px_rgb(0_0_0/0.5)] ${
-            big
-              ? 'size-[3.4rem] bg-[radial-gradient(circle_at_40%_35%,#ffb169,#f07d22_55%,#b9561a)]'
-              : 'size-12 bg-[radial-gradient(circle_at_40%_35%,#f39a52,#d46a1b_55%,#9c4a14)]'
-          }`}
+          key={i}
+          className="h-[3px] rounded-full bg-[#170a05] shadow-[inset_0_1px_1px_rgb(0_0_0/0.9),0_1px_0_rgb(255_235_215/0.14)]"
         />
-      </button>
-      <span aria-hidden="true" className="font-mono text-[10px] tracking-widest text-[#f3d9b8]/80 uppercase">
-        {caption}
+      ))}
+    </span>
+  );
+}
+
+function Knob({ label, sign, onPress }: { label: string; sign: string; onPress: () => void }) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      onClick={() => {
+        tap();
+        onPress();
+      }}
+      className="grid size-11 shrink-0 place-items-center rounded-full bg-[#1c0d07] shadow-[inset_0_2px_3px_rgb(0_0_0/0.8),0_1px_0_rgb(255_235_215/0.12)] transition active:scale-95"
+    >
+      <span className="grid size-8 place-items-center rounded-full border border-black/40 bg-[radial-gradient(circle_at_40%_35%,#f39a52,#d46a1b_55%,#9c4a14)] font-mono text-base leading-none text-[#4a1f06] shadow-[inset_0_-2px_4px_rgb(0_0_0/0.35),inset_0_2px_4px_rgb(255_255_255/0.35),0_2px_3px_rgb(0_0_0/0.5)]">
+        <span aria-hidden="true">{sign}</span>
       </span>
-    </div>
+    </button>
   );
 }
 
 /**
- * Phone controls as the wooden three-knob panel from the Mockup-Portfolio design:
- * channel down, the guide, channel up, with a small display showing the channel.
+ * Phone controls: a slim Indian-rosewood panel with a brushed-aluminium edge. From the left: the
+ * guide (a square with three carved lines), a small display with the channel, channel down and
+ * channel up.
  */
 export function RemoteControl({ t }: { t: NavContent }) {
   const { ids, current, step } = useChannels();
@@ -92,48 +82,58 @@ export function RemoteControl({ t }: { t: NavContent }) {
         </ul>
       )}
 
-      <div
-        data-testid="remote"
-        className="relative rounded-t-2xl border-x-[6px] border-t border-x-[#b9bcc2] border-t-[#d7a36a]/40 bg-[linear-gradient(100deg,#7a3f12,#a3601f_35%,#8a4a17_60%,#c2803e)] px-6 pt-2.5 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-[0_-12px_30px_-10px_rgb(0_0_0/0.8)]"
-      >
-        {/* wood grain */}
+      {/* brushed-aluminium edge: 2 px on the top and the sides */}
+      <div className="rounded-t-[14px] bg-[linear-gradient(90deg,#9aa1a9,#e9ecef_20%,#b3b9c0_45%,#eef0f2_70%,#a2a8b0)] px-[2px] pt-[2px] shadow-[0_-10px_24px_-10px_rgb(0_0_0/0.8)]">
         <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 rounded-t-2xl opacity-25 [background:repeating-linear-gradient(97deg,transparent_0_7px,rgb(0_0_0/0.25)_7px_8px,transparent_8px_19px)]"
-        />
-        <p
-          aria-hidden="true"
-          className="relative mx-auto w-fit rounded-md bg-[#0d1a0f] px-3 py-0.5 font-mono text-xs text-phosphor shadow-[inset_0_1px_3px_rgb(0_0_0/0.9)]"
+          data-testid="remote"
+          className="relative flex items-center gap-3 overflow-hidden rounded-t-xl bg-[linear-gradient(100deg,#2b140c,#43201a_22%,#331810_40%,#4a2419_62%,#2e150d_80%,#3d1d14)] px-4 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))]"
         >
-          <span className="crt-glow">
-            CH {number} · {t.channels[current]}
-          </span>
-        </p>
-        <div className="relative mt-2 flex items-start justify-between">
-          <Knob
-            label={t.previous}
-            caption="CH −"
-            onPress={() => {
-              setOpen(false);
-              step(-1);
-            }}
+          {/* rosewood grain */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 opacity-40 [background:repeating-linear-gradient(94deg,transparent_0_5px,rgb(0_0_0/0.28)_5px_6px,transparent_6px_13px,rgb(120_55_40/0.18)_13px_14px,transparent_14px_23px)]"
           />
-          <Knob
-            big
-            label={`${t.guide}: CH ${number} ${t.channels[current]}`}
-            caption={t.guideShort}
+          <button
+            type="button"
+            aria-label={`${t.guide}: CH ${number} ${t.channels[current]}`}
             aria-expanded={open}
             aria-controls="channel-guide"
-            onPress={() => setOpen((o) => !o)}
-          />
-          <Knob
-            label={t.next}
-            caption="CH +"
-            onPress={() => {
-              setOpen(false);
-              step(1);
+            onClick={() => {
+              tap();
+              setOpen((o) => !o);
             }}
-          />
+            className={`relative grid size-11 shrink-0 place-items-center rounded-md bg-[#2a130b] shadow-[inset_0_2px_4px_rgb(0_0_0/0.85),inset_0_-1px_0_rgb(255_235_215/0.1),0_1px_0_rgb(255_235_215/0.12)] transition ${
+              open ? 'shadow-[inset_0_3px_6px_rgb(0_0_0/0.95)]' : ''
+            }`}
+          >
+            <CarvedLines />
+          </button>
+          <p
+            aria-hidden="true"
+            className="relative min-w-0 flex-1 truncate rounded-md bg-[#0d1a0f] px-3 py-1.5 text-center font-mono text-xs text-phosphor shadow-[inset_0_1px_3px_rgb(0_0_0/0.9)]"
+          >
+            <span className="crt-glow">
+              CH {number} · {t.channels[current]}
+            </span>
+          </p>
+          <div className="relative flex gap-2">
+            <Knob
+              label={t.previous}
+              sign="−"
+              onPress={() => {
+                setOpen(false);
+                step(-1);
+              }}
+            />
+            <Knob
+              label={t.next}
+              sign="+"
+              onPress={() => {
+                setOpen(false);
+                step(1);
+              }}
+            />
+          </div>
         </div>
       </div>
     </nav>

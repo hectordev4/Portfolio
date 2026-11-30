@@ -70,6 +70,15 @@ describe('SiteNav', () => {
 });
 
 describe('RemoteControl', () => {
+  it('puts the guide first, then channel down and channel up', () => {
+    renderAt('#/projects', 'en');
+    const remote = screen.getByTestId('remote');
+    const names = within(remote)
+      .getAllByRole('button')
+      .map((b) => b.getAttribute('aria-label'));
+    expect(names).toEqual(['Channel guide: CH 01 Projects', 'Previous channel', 'Next channel']);
+  });
+
   it('shows the current channel on its display', () => {
     renderAt('#/contact', 'en');
     expect(screen.getByTestId('remote')).toHaveTextContent('CH 04 · Contact');
