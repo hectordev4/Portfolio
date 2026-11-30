@@ -1,14 +1,15 @@
-import { render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { ChannelProvider } from '@/core/channels';
 import { LanguageProvider } from '@/core/i18n';
 import { SiteNav } from './SiteNav';
 
 const ids = ['home', 'projects', 'experience', 'skills', 'contact'] as const;
 
-const renderAt = (hash: string) => {
+const renderAt = (hash: string, lang: 'es' | 'en' = 'es') => {
   window.location.hash = hash;
   return render(
-    <LanguageProvider initial="es">
+    <LanguageProvider initial={lang}>
       <ChannelProvider ids={ids}>
         <SiteNav />
       </ChannelProvider>
@@ -17,23 +18,53 @@ const renderAt = (hash: string) => {
 };
 
 describe('SiteNav', () => {
-  it('links every channel, in the chosen language', () => {
+  it('lists every channel in the desktop tree, numbered, in the chosen language', () => {
     renderAt('#/projects');
-    const hrefs = screen.getAllByRole('link', { name: 'Trayectoria' }).map((a) => a.getAttribute('href'));
-    expect(hrefs).toEqual(['#/experience', '#/experience']);
+    const [tree] = screen.getAllByRole('navigation', { name: 'Canales' });
+    const links = within(tree!).getAllByRole('link');
+    expect(links.map((a) => a.getAttribute('href'))).toEqual([
+      '#/',
+      '#/',
+      '#/projects',
+      '#/experience',
+      '#/skills',
+      '#/contact',
+    ]);
+    expect(within(tree!).getByRole('link', { name: '01 Proyectos' })).toHaveAttribute('aria-current', 'page');
   });
 
-  it('marks the current channel', () => {
-    renderAt('#/skills');
-    for (const link of screen.getAllByRole('link', { name: 'Skills' })) {
-      expect(link).toHaveAttribute('aria-current', 'page');
-    }
+  it('changes channel with the phone bar and opens the guide', async () => {
+    renderAt('#/projects', 'en');
+    await userEvent.click(screen.getByRole('button', { name: 'Next channel' }));
+    expect(window.location.hash).toBe('#/experience');
+
+    await userEvent.click(screen.getByRole('button', { name: /channel guide/i }));
+    const guide = screen.getByRole('list', { name: 'Channel guide' });
+    expect(within(guide).getAllByRole('link')).toHaveLength(ids.length);
   });
 
-  it('stays out of reach on the home channel', () => {
+  it('changes channel with the arrow keys, but not while typing', () => {
     renderAt('#/');
-    for (const nav of screen.getAllByRole('navigation', { hidden: true })) {
-      expect(nav).toHaveAttribute('inert');
-    }
+    act(() => {
+      fireEvent.keyDown(window, { key: 'ArrowRight' });
+    });
+    expect(window.location.hash).toBe('#/projects');
+
+    const input = document.createElement('input');
+    document.body.appendChild(input);
+    act(() => {
+      fireEvent.keyDown(input, { key: 'ArrowLeft' });
+    });
+    expect(window.location.hash).toBe('#/projects');
+    input.remove();
+  });
+
+  it('changes channel with a sideways swipe', () => {
+    renderAt('#/skills');
+    act(() => {
+      fireEvent.touchStart(document.body, { touches: [{ clientX: 300, clientY: 400 }] });
+      fireEvent.touchEnd(document.body, { changedTouches: [{ clientX: 120, clientY: 410 }] });
+    });
+    expect(window.location.hash).toBe('#/contact');
   });
 });

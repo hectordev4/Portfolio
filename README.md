@@ -14,7 +14,7 @@ The first screen sits inside an old TV, using the CRT effect from [tvScreenFX](h
 - **Experience and education**: two timelines, with the same wording as the CVs
 - **Skills**: grouped by area (the CV keywords), soft skills and languages with their level
 - **Contact**: email with mailto and copy-to-clipboard, LinkedIn, GitHub; footer
-- **Navigation that follows the scroll**: a bottom tab bar on phones and a top bar from 1024 px, shown once the hero is gone, marking the current section (`aria-current`)
+- **Channel controls**: on desktop, the `.dev |` tree from the Mockup-Portfolio design (purple branches, numbered channels, language switch); on phones, a bar with channel down, the channel guide and channel up. Arrow keys, the TV-remote ChannelUp / ChannelDown keys and a sideways swipe also change channel; an on-screen label shows "CH 01 PROJECTS" for a moment after each switch
 - **Accessible**: one h1, labelled sections, skip link, visible focus, 44–56 px touch targets
 - **No third-party requests**: fonts self-hosted with Fontsource, icons as inline SVG
 - **Share previews**: meta description and Open Graph tags
@@ -50,7 +50,7 @@ src/
     experience/   education and work timelines
     skills/       skills by area, soft skills, languages
     contact/      contact card and footer
-    nav/          bottom tab bar (phones) and top bar (desktop)
+    nav/          channel tree (desktop), channel bar (phones), keys, swipe, on-screen label
   shared/         pieces used by several features (profile data, icons, Section, Tag)
   styles/         global CSS and theme tokens
 ```
