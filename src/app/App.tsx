@@ -1,4 +1,5 @@
 import { LanguageProvider } from '@/core/i18n';
+import { Experience } from '@/features/experience';
 import { Hero } from '@/features/hero';
 import { Projects } from '@/features/projects';
 
@@ -8,6 +9,7 @@ export function App() {
       <Hero />
       <main id="content">
         <Projects />
+        <Experience />
       </main>
     </LanguageProvider>
   );
