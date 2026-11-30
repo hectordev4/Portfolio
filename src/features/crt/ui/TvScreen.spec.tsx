@@ -31,3 +31,47 @@ describe('TvScreen', () => {
     expect(value).not.toContain('/home/');
   });
 });
+
+describe('TvScreen power-on', () => {
+  beforeEach(() => sessionStorage.clear());
+
+  it('switches on the first time in a visit, not when shown again', () => {
+    const first = render(
+      <TvScreen powerOn>
+        <p>x</p>
+      </TvScreen>,
+    );
+    expect(screen.getByTestId('crt-tube').className).toMatch(/powerOn/);
+    first.unmount();
+
+    render(
+      <TvScreen powerOn>
+        <p>x</p>
+      </TvScreen>,
+    );
+    expect(screen.getByTestId('crt-tube').className).not.toMatch(/powerOn/);
+  });
+
+  it('never plays with reduced motion', () => {
+    const original = window.matchMedia;
+    window.matchMedia = ((q: string) => ({
+      matches: q.includes('reduce'),
+    })) as unknown as typeof window.matchMedia;
+    render(
+      <TvScreen powerOn>
+        <p>x</p>
+      </TvScreen>,
+    );
+    expect(screen.getByTestId('crt-tube').className).not.toMatch(/powerOn/);
+    window.matchMedia = original;
+  });
+
+  it('is off unless asked for', () => {
+    render(
+      <TvScreen>
+        <p>x</p>
+      </TvScreen>,
+    );
+    expect(screen.getByTestId('crt-tube').className).not.toMatch(/powerOn/);
+  });
+});

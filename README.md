@@ -7,6 +7,7 @@ The first screen sits inside an old TV, using the CRT effect from [tvScreenFX](h
 ## Features
 - **Channels**: every section is a TV channel with its own address (`#/projects`, `#/contact`...). Changing channel slides the page left or right, by channel order, under a short burst of static; Back and Forward work, and focus moves to the new channel's heading. With `prefers-reduced-motion` the change is instant
 - **CRT first screen**: the [tvScreenFX](https://github.com/hectordev4/tvScreenFX) effect (glow, scanlines, rolling bar, static) as a React component; it stops with `prefers-reduced-motion`
+- **The TV turns on**: on the first visit the screen switches on like an old CRT (a dot, a line, then the picture with a flash). It plays once per visit and never with `prefers-reduced-motion`
 - **Spanish and English**: `?lang=es|en` in the address, then the last choice, then the browser language (Spanish or Catalan → es)
 - **Hero**: name, role, short pitch, links to GitHub, LinkedIn and email; on desktop, a terminal with the stack written as code
 - **Mobile-first**: designed at 390 px, adapted for desktop from 1024 px
