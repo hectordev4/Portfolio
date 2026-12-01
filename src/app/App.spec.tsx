@@ -27,4 +27,21 @@ describe('App', () => {
       'skills',
     );
   });
+
+  it('keeps home free of the page footer; the copyright lives in the sidebar', () => {
+    render(<App />);
+    const footers = screen.getAllByRole('contentinfo');
+    expect(footers).toHaveLength(1);
+    expect(footers[0]?.parentElement).toHaveClass('lg:block');
+    expect(footers[0]).toHaveTextContent(/© \d{4} Hector Valverde Cana/);
+  });
+
+  it('adds the page footer under the other channels, for phones', () => {
+    render(<App />);
+    act(() => {
+      window.location.hash = '#/about';
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    });
+    expect(screen.getAllByRole('contentinfo')).toHaveLength(2);
+  });
 });

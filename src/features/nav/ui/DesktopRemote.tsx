@@ -35,7 +35,7 @@ export function DesktopRemote({ t }: { t: NavContent }) {
   return (
     <nav
       aria-label={t.label}
-      className="fixed top-0 bottom-0 left-0 z-40 hidden w-60 items-center justify-center overflow-y-auto py-6 lg:flex"
+      className="fixed top-0 bottom-20 left-0 z-40 hidden w-60 items-center justify-center overflow-y-auto py-6 lg:flex"
     >
       <div className={`rounded-[30px] ${ALUMINIUM} p-[2px] shadow-[0_24px_50px_-18px_rgb(0_0_0/0.95)]`}>
         <div

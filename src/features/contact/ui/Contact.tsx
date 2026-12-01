@@ -76,25 +76,41 @@ export function Contact() {
   );
 }
 
-export function Footer() {
+/** Copyright and credits. `page`: under the channel (phones). `sidebar`: at the foot of the desktop sidebar. */
+export function Footer({ variant = 'page' }: { variant?: 'page' | 'sidebar' }) {
   const t = useLocalized(contactContent);
+  const credit = (
+    <>
+      {t.footer} {t.effectCredit}{' '}
+      <a
+        href="https://github.com/hectordev4/tvScreenFX"
+        target="_blank"
+        rel="noreferrer"
+        className="text-phosphor-soft hover:text-phosphor"
+      >
+        tvScreenFX
+      </a>
+    </>
+  );
+
+  if (variant === 'sidebar') {
+    return (
+      <footer className="mx-5 border-t border-slate-line/70 pt-3 pb-4 font-mono text-[10px] leading-relaxed text-ink-muted">
+        <p>
+          © {new Date().getFullYear()} {PROFILE.name}
+        </p>
+        <p className="mt-1">{credit}</p>
+      </footer>
+    );
+  }
+
   return (
-    <footer className="border-t border-slate-line/60 px-5 pt-8 pb-28 font-mono text-xs text-ink-muted sm:px-8 lg:pb-10">
+    <footer className="border-t border-slate-line/60 px-5 pt-8 pb-28 font-mono text-xs text-ink-muted sm:px-8">
       <div className="mx-auto flex max-w-6xl flex-col gap-2 sm:flex-row sm:justify-between">
         <p>
           © {new Date().getFullYear()} {PROFILE.name}
         </p>
-        <p>
-          {t.footer} {t.effectCredit}{' '}
-          <a
-            href="https://github.com/hectordev4/tvScreenFX"
-            target="_blank"
-            rel="noreferrer"
-            className="text-phosphor-soft hover:text-phosphor"
-          >
-            tvScreenFX
-          </a>
-        </p>
+        <p>{credit}</p>
       </div>
     </footer>
   );

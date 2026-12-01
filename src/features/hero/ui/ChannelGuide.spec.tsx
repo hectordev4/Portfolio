@@ -44,4 +44,12 @@ describe('ChannelGuide', () => {
     expect(screen.queryByText(/command not found/)).not.toBeInTheDocument();
     expect(window.location.hash).toBe('#/');
   });
+
+  it('keeps the prompt outside the scrolling list, so it is always there to type in', () => {
+    setup();
+    const guide = screen.getByRole('region', { name: 'channel guide' });
+    const list = guide.querySelector('.overflow-y-auto');
+    expect(list).toContainElement(within(guide).getAllByRole('button')[0] ?? null);
+    expect(list).not.toContainElement(within(guide).getByRole('textbox'));
+  });
 });

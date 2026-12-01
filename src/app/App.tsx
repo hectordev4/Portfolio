@@ -1,5 +1,5 @@
 import type { MouseEvent } from 'react';
-import { ChannelDeck, ChannelProvider } from '@/core/channels';
+import { ChannelDeck, ChannelProvider, useChannels } from '@/core/channels';
 import { LanguageProvider } from '@/core/i18n';
 import { Footer } from '@/features/contact';
 import { SiteNav } from '@/features/nav';
@@ -8,6 +8,26 @@ import { CHANNEL_IDS, renderChannel } from './channels';
 function skipToContent(event: MouseEvent<HTMLAnchorElement>) {
   event.preventDefault();
   document.getElementById('content')?.focus();
+}
+
+/**
+ * Phones: the footer sits under every channel except home, which fits the window on its own.
+ * Desktop: it lives at the foot of the sidebar, under the remote, on every channel.
+ */
+function PageFooter() {
+  const { current } = useChannels();
+  return (
+    <>
+      {current !== 'home' && (
+        <div className="lg:hidden">
+          <Footer />
+        </div>
+      )}
+      <div className="fixed bottom-0 left-0 z-40 hidden w-60 lg:block">
+        <Footer variant="sidebar" />
+      </div>
+    </>
+  );
 }
 
 export function App() {
@@ -25,9 +45,7 @@ export function App() {
         <main id="content" tabIndex={-1} className="outline-none lg:pl-60">
           <ChannelDeck render={renderChannel} />
         </main>
-        <div className="lg:pl-60">
-          <Footer />
-        </div>
+        <PageFooter />
       </ChannelProvider>
     </LanguageProvider>
   );
