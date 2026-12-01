@@ -82,9 +82,10 @@ To update a CV, replace `public/cv/hector-valverde-cv-es.pdf` or `-en.pdf`.
 ## Changelog
 ### 0.1.0
 - Rebuilt in React + TypeScript with feature folders, Tailwind 4 and Vitest
-- The site as a TV: every section a channel with its own address; every switch slides the page, leaving or returning to home adds a burst of static, and the screen switches on every time home appears
-- Channel controls: a wooden remote on desktop and phones, arrow keys, swipe and an on-screen channel label
-- Home: tvScreenFX, an interactive channel guide, CV download
-- Channels: About (a signal chain from sound to code), Projects (real Lavrel captures and five decisions from its wiki, plus HAMD), Design (Figma process), Background, Skills (a mixing desk with horizontal faders and VU meters), Contact
-- Spanish and English throughout, with the Full-Stack CV in each language
+- The site as a TV: every section a channel with its own address; every switch slides the page in about the time of a swipe, leaving or returning to home adds a burst of static, and the screen switches on every time home appears
+- Channel controls: a wooden remote on desktop (one switch per channel, an analog language switch, GitHub, LinkedIn and email keys) and on phones (guide, < and >); arrow keys, touch swipes, two-finger trackpad swipes and an on-screen channel label
+- Home fits the window on any screen: tvScreenFX, an interactive channel guide, CV download
+- Channels: About (a signal chain from sound to code), Projects (real Lavrel captures and five decisions from its wiki, this portfolio with captures of the build, HAMD), Design (Figma process, and this portfolio from its first mockup to today), Background, Skills (a mixing desk with horizontal faders and VU meters), Contact
+- Spanish and English throughout, with a one-click language switch and the Full-Stack CV in each language
+- The copyright and credits at the foot of the desktop sidebar
 - CI on GitHub Actions; meta tags and a share image
