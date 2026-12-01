@@ -29,4 +29,19 @@ describe('Design', () => {
     renderIn('en');
     for (const list of screen.getAllByRole('list')) expect(list).toHaveAttribute('data-swipe-ignore');
   });
+
+  it('shows this portfolio as it is built today, in the page language', () => {
+    render(
+      <LanguageProvider initial="es">
+        <Design />
+      </LanguageProvider>,
+    );
+    const desktop = screen.getByRole('img', { name: /portfolio en escritorio/ });
+    expect(desktop).toHaveAttribute('src', expect.stringContaining('portfolio-desktop-es'));
+    expect(screen.getByRole('img', { name: /mando de escritorio/ })).toHaveAttribute(
+      'src',
+      expect.stringContaining('portfolio-remote-es'),
+    );
+    expect(screen.getByText('03 · Móvil')).toBeInTheDocument();
+  });
 });

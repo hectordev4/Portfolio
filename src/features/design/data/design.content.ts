@@ -5,8 +5,12 @@ import lavrelAi from '../assets/lavrel-mock-ai.webp';
 import lavrelDesktop from '../assets/lavrel-mock-desktop.webp';
 import lavrelPalette from '../assets/lavrel-palette.webp';
 import lavrelWelcome from '../assets/lavrel-mock-welcome.webp';
-import portfolioMockup from '../assets/portfolio-mockup.webp';
-import portfolioRemote from '../assets/portfolio-remote.webp';
+import portfolioDesktopEn from '../assets/portfolio-desktop-en.webp';
+import portfolioDesktopEs from '../assets/portfolio-desktop-es.webp';
+import portfolioPhoneEn from '../assets/portfolio-phone-en.webp';
+import portfolioPhoneEs from '../assets/portfolio-phone-es.webp';
+import portfolioRemoteEn from '../assets/portfolio-remote-en.webp';
+import portfolioRemoteEs from '../assets/portfolio-remote-es.webp';
 
 export type Shot = { src: string; width: number; height: number; step: string; caption: string; alt: string };
 export type DesignCase = { id: string; name: string; summary: string; tools: string; shots: readonly Shot[] };
@@ -26,9 +30,21 @@ const img = {
   lavrelDesktop: { src: lavrelDesktop, width: 1100, height: 775 },
   wireframe: { src: landingWireframe, width: 766, height: 1000 },
   hifi: { src: landingHifi, width: 667, height: 1000 },
-  mockup: { src: portfolioMockup, width: 900, height: 640 },
-  remote: { src: portfolioRemote, width: 277, height: 600 },
+  // Captures of the current build, one per language so the pictures match the page
+  builtDesktop: {
+    es: { src: portfolioDesktopEs },
+    en: { src: portfolioDesktopEn },
+    width: 1200,
+    height: 750,
+  },
+  builtRemote: { es: { src: portfolioRemoteEs }, en: { src: portfolioRemoteEn }, width: 320, height: 739 },
+  builtPhone: { es: { src: portfolioPhoneEs }, en: { src: portfolioPhoneEn }, width: 390, height: 844 },
 };
+const built = (shot: (typeof img)['builtDesktop'], lang: 'es' | 'en') => ({
+  src: shot[lang].src,
+  width: shot.width,
+  height: shot.height,
+});
 
 export const designContent: Localized<DesignContent> = {
   es: {
@@ -96,20 +112,28 @@ export const designContent: Localized<DesignContent> = {
         id: 'portfolio',
         name: 'Este portfolio',
         summary:
-          'El menú en árbol, la pantalla central y el mando de madera salen de este mockup; aquí ya son código.',
+          'Empezó como un mockup en Figma: un menú en árbol, una pantalla central y un panel de madera. Al construirlo se convirtió en una tele con canales y un mando de palisandro. Así queda hoy.',
         tools: 'Figma · React · TypeScript',
         shots: [
           {
-            ...img.mockup,
-            step: '01 · Mockup',
-            caption: 'Menú ".dev" en árbol y la pantalla en el centro.',
-            alt: 'Mockup de escritorio del portfolio con el menú en árbol y una pantalla central',
+            ...built(img.builtDesktop, 'es'),
+            step: '01 · Escritorio',
+            caption: 'La tele ocupa la ventana; a la izquierda, el mando con un interruptor por canal.',
+            alt: 'El portfolio en escritorio: la portada como una tele verde y, a la izquierda, el mando de madera',
           },
           {
-            ...img.remote,
+            ...built(img.builtRemote, 'es'),
             step: '02 · Mando',
-            caption: 'El panel de madera con tres botones, como el de una tele antigua.',
-            alt: 'Mockup móvil con un panel de madera de tres botones redondos',
+            caption:
+              'Palisandro con canto de aluminio: idioma analógico, pantalla de canal, un interruptor por canal y accesos a GitHub, LinkedIn y email.',
+            alt: 'El mando de escritorio: interruptor ES/EN, pantalla con el canal y siete interruptores numerados',
+          },
+          {
+            ...built(img.builtPhone, 'es'),
+            step: '03 · Móvil',
+            caption:
+              'En el móvil la portada cabe en la pantalla y el mando queda abajo, al alcance del pulgar.',
+            alt: 'El portfolio en el móvil: la portada como una tele y el mando de madera abajo',
           },
         ],
       },
@@ -180,20 +204,27 @@ export const designContent: Localized<DesignContent> = {
         id: 'portfolio',
         name: 'This portfolio',
         summary:
-          'The tree menu, the central screen and the wooden remote come from this mockup; here they are code.',
+          'It began as a Figma mockup: a tree menu, a central screen and a wooden panel. Building it, it turned into a TV with channels and a rosewood remote. This is how it looks today.',
         tools: 'Figma · React · TypeScript',
         shots: [
           {
-            ...img.mockup,
-            step: '01 · Mockup',
-            caption: 'The ".dev" tree menu and the screen in the middle.',
-            alt: 'Desktop mockup of the portfolio with a tree menu and a central screen',
+            ...built(img.builtDesktop, 'en'),
+            step: '01 · Desktop',
+            caption: 'The TV fills the window; on the left, the remote with one switch per channel.',
+            alt: 'The portfolio on desktop: the home screen as a green TV and the wooden remote on the left',
           },
           {
-            ...img.remote,
+            ...built(img.builtRemote, 'en'),
             step: '02 · Remote',
-            caption: 'A wooden panel with three buttons, like an old TV set.',
-            alt: 'Phone mockup with a wooden panel of three round buttons',
+            caption:
+              'Rosewood with an aluminium edge: an analog language switch, the channel display, one switch per channel and keys to GitHub, LinkedIn and email.',
+            alt: 'The desktop remote: ES/EN switch, a display with the channel and seven numbered switches',
+          },
+          {
+            ...built(img.builtPhone, 'en'),
+            step: '03 · Phone',
+            caption: 'On a phone the home screen fits and the remote sits at the bottom, under your thumb.',
+            alt: 'The portfolio on a phone: the home screen as a TV and the wooden remote at the bottom',
           },
         ],
       },
