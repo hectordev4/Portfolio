@@ -1,0 +1,148 @@
+@import 'tailwindcss';
+
+/* Palette from the first portfolio attempt (coolors 0b0b12-070e1c-252f40-2f3a4c-424c5c-33e727) */
+@theme {
+  --color-night: #0b0b12;
+  --color-rich-black: #070e1c;
+  --color-gunmetal: #252f40;
+  --color-charcoal: #2f3a4c;
+  --color-slate-line: #424c5c;
+  --color-phosphor: #33e727;
+  --color-phosphor-soft: #85f17e;
+  --color-ink: #e6ebf2;
+  --color-ink-muted: #9fadc4;
+  /* Purple branch lines from the Mockup-Portfolio design */
+  --color-violet: #a35cd6;
+  --color-violet-soft: #c99ae8;
+
+  --font-mono: 'Oxygen Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: 'DM Sans Variable', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    /* A sideways trackpad swipe changes channel, not browser history */
+    overscroll-behavior-x: none;
+  }
+  body {
+    @apply bg-night text-ink font-sans antialiased;
+    min-height: 100dvh;
+    overscroll-behavior-x: none;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-phosphor);
+    outline-offset: 3px;
+  }
+  /* Headings get focus when a channel changes, for screen readers; no ring for that */
+  [tabindex='-1']:focus {
+    outline: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@layer components {
+  .crt-glow {
+    text-shadow:
+      0 0 6px rgb(51 231 39 / 0.55),
+      0 0 18px rgb(51 231 39 / 0.25);
+  }
+  .crt-caret {
+    display: inline-block;
+    width: 0.55em;
+    height: 1em;
+    margin-left: 0.15em;
+    vertical-align: -0.15em;
+    background: currentColor;
+    animation: crt-blink 1.1s steps(1) infinite;
+  }
+  .crt-bob {
+    animation: crt-bob 2s ease-in-out infinite;
+  }
+  /* On-screen channel label: shows, holds, fades */
+  .crt-osd {
+    animation:
+      crt-osd 1.8s steps(1, end) both,
+      crt-osd-fade 1.8s ease-in both;
+  }
+}
+
+@keyframes crt-blink {
+  50% {
+    opacity: 0;
+  }
+}
+/* Mixing desk: faders slide to their level, needles swing in */
+.fader-rail {
+  /* The rail is as wide as the slot, so -100% puts the cap at 0 and (pos - 1) * 100% at its level */
+  transform: translateX(calc((var(--fader-pos) - 1) * 100%));
+  animation: fader-slide 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.fader-fill {
+  transform-origin: left;
+  transform: scaleX(var(--fader-pos));
+  animation: fader-fill 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.vu-needle {
+  transform: rotate(var(--needle));
+  animation: vu-swing 1.4s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+@keyframes fader-slide {
+  from {
+    transform: translateX(-100%);
+  }
+}
+@keyframes fader-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes vu-swing {
+  from {
+    transform: rotate(-48deg);
+  }
+}
+
+@keyframes crt-osd-fade {
+  0%,
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes crt-osd {
+  0% {
+    visibility: visible;
+  }
+  100% {
+    visibility: hidden;
+  }
+}
+@keyframes crt-bob {
+  50% {
+    transform: translateY(3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crt-caret,
+  .crt-bob {
+    animation: none;
+  }
+  .crt-osd {
+    animation: crt-osd 1.8s steps(1, end) both;
+  }
+  .fader-rail,
+  .fader-fill,
+  .vu-needle {
+    animation: none;
+  }
+}
