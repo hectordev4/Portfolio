@@ -35,6 +35,15 @@ describe('createWheelSwipe (two fingers on a trackpad)', () => {
     expect(step).toHaveBeenCalledTimes(2);
   });
 
+  it('takes a new swipe that starts while the last one is still fading', () => {
+    for (let i = 0; i < 10; i++) swipe.onWheel(wheel(page, 20));
+    // momentum fades out, with no pause long enough to end the gesture
+    for (const d of [14, 9, 6, 4, 2, 1]) swipe.onWheel(wheel(page, d));
+    // fingers back on the trackpad: the deltas grow again
+    for (const d of [4, 9, 16, 22, 25, 25, 25, 25, 25]) swipe.onWheel(wheel(page, d));
+    expect(step).toHaveBeenCalledTimes(2);
+  });
+
   it('ignores short nudges, vertical scrolling and pinch-zoom', () => {
     swipe.onWheel(wheel(page, 40));
     for (let i = 0; i < 20; i++) swipe.onWheel(wheel(page, 8, 40));

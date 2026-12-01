@@ -63,6 +63,21 @@ describe('ChannelDeck', () => {
     expect(screen.getAllByRole('heading')).toHaveLength(1);
   });
 
+  it('keeps a visited channel in the page, hidden, so its elements never disappear', () => {
+    window.location.hash = '#/projects';
+    setup();
+    const projects = screen.getByRole('heading', { name: 'projects' });
+    act(() => screen.getByRole('button', { name: 'contact' }).click());
+    act(() => vi.advanceTimersByTime(SWITCH_MS));
+
+    expect(projects).toBeInTheDocument();
+    expect(projects.closest('[hidden]')).not.toBeNull();
+    expect(screen.queryByRole('heading', { name: 'projects' })).not.toBeInTheDocument();
+
+    act(() => screen.getByRole('button', { name: 'down' }).click());
+    expect(screen.getByRole('heading', { name: 'projects' })).toBe(projects);
+  });
+
   it('wraps around when stepping down from the first channel', () => {
     setup();
     act(() => screen.getByRole('button', { name: 'down' }).click());
