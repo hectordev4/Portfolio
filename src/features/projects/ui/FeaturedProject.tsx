@@ -2,6 +2,8 @@ import { ExternalIcon, GithubIcon } from '@/shared/ui/icons';
 import { Tag } from '@/shared/ui/Tag';
 import type { Project } from '../models/project';
 import { Decisions } from './Decisions';
+import lavrelDesktop from '../assets/lavrel-desktop.webp';
+import lavrelPhone from '../assets/lavrel-phone.webp';
 import { ProjectMedia } from './ProjectMedia';
 
 type Labels = {
@@ -25,7 +27,12 @@ export function FeaturedProject({ project, labels }: Props) {
     >
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-center">
         <div className="lg:order-2">
-          <ProjectMedia name={project.name} alt={project.media} />
+          <ProjectMedia
+            name={project.name}
+            url="lavrel.vercel.app/home"
+            desktop={{ src: lavrelDesktop, alt: project.media.desktop }}
+            phone={{ src: lavrelPhone, alt: project.media.phone }}
+          />
         </div>
 
         <div>

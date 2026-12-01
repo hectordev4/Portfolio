@@ -1,11 +1,12 @@
 import type { Localized } from '@/core/i18n';
-import type { Project, SideProject } from '../models/project';
+import type { CaseStudy, Project, SideProject } from '../models/project';
 
 export type ProjectsContent = {
   kicker: string;
   title: string;
   intro: string;
   featured: Project;
+  portfolio: CaseStudy;
   highlightsTitle: string;
   stackTitle: string;
   decisionsTitle: string;
@@ -35,6 +36,16 @@ const STACK_BACK = [
   'Testcontainers',
 ];
 const STACK_OPS = ['Docker', 'GitHub Actions', 'Vercel', 'Render', 'Supabase'];
+
+const STACK_PORTFOLIO = [
+  'React 19',
+  'TypeScript',
+  'Vite',
+  'Tailwind CSS 4',
+  'Vitest',
+  'Testing Library',
+  'GitHub Actions',
+];
 
 export const projectsContent: Localized<ProjectsContent> = {
   es: {
@@ -116,6 +127,21 @@ export const projectsContent: Localized<ProjectsContent> = {
         { kind: 'code', label: 'Código backend', href: LINKS.backend },
       ],
     },
+    portfolio: {
+      slug: 'portfolio',
+      name: 'Este portfolio',
+      meta: 'Proyecto personal · nov. – dic. 2026',
+      summary:
+        'Esta web, pensada como una tele antigua: cada sección es un canal, se cambia con un mando de palisandro y las skills son una mesa de mezclas. Diseñada primero en Figma y hecha mobile-first, con arquitectura por funcionalidades, TypeScript estricto y tests en cada commit.',
+      stackLabel: 'Tecnologías del portfolio',
+      stack: STACK_PORTFOLIO,
+      link: { kind: 'code', label: 'Código del portfolio', href: LINKS.portfolio },
+      media: {
+        desktop:
+          'El portfolio en escritorio: el mando de madera a la izquierda y el canal Skills con sus faders',
+        phone: 'El portfolio en el móvil: la pantalla de inicio como una tele, con el mando abajo',
+      },
+    },
     highlightsTitle: 'Lo más destacado',
     decisionsTitle: 'Cómo lo construí',
     decisionsIntro: 'Cinco decisiones de la wiki del proyecto, con su porqué y lo que descarté.',
@@ -128,11 +154,6 @@ export const projectsContent: Localized<ProjectsContent> = {
         name: 'Movies-Hector-Albert',
         text: 'HAMD, app de cine en Angular con la API de TMDB y Firebase, hecha en equipo de dos. Yo hice la capa de servicios de la API y el login.',
         href: LINKS.movies,
-      },
-      {
-        name: 'portfolio',
-        text: 'Esta web: React, TypeScript y Tailwind, mobile-first.',
-        href: LINKS.portfolio,
       },
     ],
   },
@@ -214,6 +235,21 @@ export const projectsContent: Localized<ProjectsContent> = {
         { kind: 'code', label: 'Backend code', href: LINKS.backend },
       ],
     },
+    portfolio: {
+      slug: 'portfolio',
+      name: 'This portfolio',
+      meta: 'Personal project · Nov – Dec 2026',
+      summary:
+        'This site, built as an old TV: every section is a channel, you switch with a rosewood remote, and the skills are a mixing desk. Designed in Figma first and built mobile-first, with a feature-based architecture, strict TypeScript and tests on every commit.',
+      stackLabel: 'Portfolio stack',
+      stack: STACK_PORTFOLIO,
+      link: { kind: 'code', label: 'Portfolio code', href: LINKS.portfolio },
+      media: {
+        desktop:
+          'The portfolio on desktop: the wooden remote on the left and the Skills channel with its faders',
+        phone: 'The portfolio on a phone: the home screen as a TV, with the remote at the bottom',
+      },
+    },
     highlightsTitle: 'Highlights',
     decisionsTitle: 'How I built it',
     decisionsIntro: 'Five decisions from the project wiki, with the reason and what I turned down.',
@@ -226,11 +262,6 @@ export const projectsContent: Localized<ProjectsContent> = {
         name: 'Movies-Hector-Albert',
         text: 'HAMD, a movie app in Angular with the TMDB API and Firebase, built by a team of two. I built the API service layer and the login.',
         href: LINKS.movies,
-      },
-      {
-        name: 'portfolio',
-        text: 'This site: React, TypeScript and Tailwind, mobile-first.',
-        href: LINKS.portfolio,
       },
     ],
   },
