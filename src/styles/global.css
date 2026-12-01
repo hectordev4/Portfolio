@@ -75,31 +75,29 @@
     opacity: 0;
   }
 }
-/* Mixing desk: faders rise to their level, needles swing in */
-.fader-cap {
-  bottom: calc(0.5rem + var(--fader-pos) * (100% - 1rem) - 0.75rem);
-  animation: fader-up 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+/* Mixing desk: faders slide to their level, needles swing in */
+.fader-rail {
+  /* The rail is as wide as the slot, so -100% puts the cap at 0 and (pos - 1) * 100% at its level */
+  transform: translateX(calc((var(--fader-pos) - 1) * 100%));
+  animation: fader-slide 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 .fader-fill {
-  height: calc(var(--fader-pos) * (100% - 1rem));
-  transform-origin: bottom;
+  transform-origin: left;
+  transform: scaleX(var(--fader-pos));
   animation: fader-fill 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 .vu-needle {
   transform: rotate(var(--needle));
   animation: vu-swing 1.4s cubic-bezier(0.3, 1.5, 0.5, 1) both;
 }
-@keyframes fader-up {
+@keyframes fader-slide {
   from {
-    bottom: -0.25rem;
+    transform: translateX(-100%);
   }
 }
 @keyframes fader-fill {
   from {
-    transform: translateX(-50%) scaleY(0);
-  }
-  to {
-    transform: translateX(-50%) scaleY(1);
+    transform: scaleX(0);
   }
 }
 @keyframes vu-swing {
@@ -139,7 +137,7 @@
   .crt-osd {
     animation: crt-osd 1.8s steps(1, end) both;
   }
-  .fader-cap,
+  .fader-rail,
   .fader-fill,
   .vu-needle {
     animation: none;

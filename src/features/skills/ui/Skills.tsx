@@ -37,15 +37,11 @@ export function Skills() {
           ))}
         </ul>
 
-        <div className="grid gap-4">
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {t.groups.map((g) => (
             <div key={g.title} className="min-w-0 rounded-2xl border border-black/40 bg-night/50 p-3 sm:p-4">
               <h3 className="font-mono text-xs tracking-wider text-phosphor uppercase">{g.title}</h3>
-              <ul
-                aria-label={g.title}
-                data-swipe-ignore
-                className="mt-3 flex snap-x gap-1 overflow-x-auto pb-1 [scrollbar-width:thin] lg:justify-between lg:overflow-visible"
-              >
+              <ul aria-label={g.title} className="mt-3 grid gap-3">
                 {g.items.map((skill) => (
                   <Fader key={skill.name} skill={skill} levelLabel={t.levels[skill.level]} />
                 ))}
