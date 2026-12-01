@@ -23,10 +23,13 @@
   html {
     color-scheme: dark;
     scroll-behavior: smooth;
+    /* A sideways trackpad swipe changes channel, not browser history */
+    overscroll-behavior-x: none;
   }
   body {
     @apply bg-night text-ink font-sans antialiased;
     min-height: 100dvh;
+    overscroll-behavior-x: none;
   }
   :focus-visible {
     outline: 2px solid var(--color-phosphor);
