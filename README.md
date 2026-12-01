@@ -14,7 +14,7 @@ The whole site is an old TV: the home screen uses the CRT effect from [tvScreenF
 - **Hero**: name, role, short pitch, links to GitHub, LinkedIn and email, and an interactive **channel guide**: a terminal that lists the channels (click one) and takes commands (a number such as `2` or `ch 02`, a channel name in Spanish or English, `help` / `ayuda`, `clear`)
 - **Mobile-first**: designed at 390 px, adapted for desktop from 1024 px
 - **About**: the career told as a signal chain (sound, customers, teaching, design, code), each stage with what it gives me today, and the three soft skills backed by something real
-- **Featured project**: Lavrel, with real captures of the live app (desktop and phone), the live app and both repositories, highlights, stack, and **How I built it**: five decisions from the project wiki, each with why and what was turned down; below it, HAMD (Movies-Hector-Albert, a team movie app in Angular) and this repo
+- **Featured project**: Lavrel, with real captures of the live app (desktop and phone), the live app and both repositories, highlights, stack, and **How I built it**: five decisions from the project wiki, each with why and what was turned down; then **this portfolio** as a project of its own, with captures of the current build in each language (desktop remote on Skills, phone home screen), its stack and a link to the code; and HAMD (Movies-Hector-Albert, a team movie app in Angular)
 - **Design**: the Figma process in three cases (Lavrel: brand, phone and desktop mockups; the MapPigall landing page: wireframe to high fidelity; this portfolio's own mockup), each image described and linked at full size; the steps scroll sideways on phones
 - **Experience and education**: two timelines, with the same wording as the CVs
 - **Skills as a mixing desk**: every skill is a horizontal fader set to Daily, Solid or Learning, with its name and level written on top so they read left to right (no sideways scrolling on phones), grouped in three buses side by side on desktop; every language is an analog VU meter (native at 0 VU); the three soft skills. Faders slide in and needles swing in, except with `prefers-reduced-motion`; levels are written out for screen readers. Levels live in `skills.content.ts`
@@ -54,7 +54,7 @@ src/
     crt/          TvScreen: the tvScreenFX layers as a React component
     hero/         first screen and the channel guide terminal
     about/        the career as a signal chain
-    projects/     Lavrel and other repositories
+    projects/     Lavrel, this portfolio and other repositories
     design/       Figma process: Lavrel, MapPigall landing page, this portfolio
     experience/   education and work timelines
     skills/       mixing desk: faders, VU meters, soft skills

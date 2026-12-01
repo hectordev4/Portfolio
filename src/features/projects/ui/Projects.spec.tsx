@@ -77,3 +77,32 @@ describe('Projects · Lavrel case study', () => {
     expect(screen.getByText('Steam primero, el resto como adaptadores')).toBeInTheDocument();
   });
 });
+
+describe('Projects · this portfolio', () => {
+  it('shows the portfolio with captures of the current build and a link to its code', () => {
+    renderIn('en');
+    const portfolio = screen.getByRole('article', { name: 'This portfolio' });
+    expect(within(portfolio).getByRole('img', { name: /portfolio on desktop/ })).toHaveAttribute(
+      'src',
+      expect.stringContaining('portfolio-desktop-en'),
+    );
+    expect(within(portfolio).getByRole('img', { name: /portfolio on a phone/ })).toHaveAttribute(
+      'src',
+      expect.stringContaining('portfolio-phone-en'),
+    );
+    expect(within(portfolio).getByRole('link', { name: /portfolio code/i })).toHaveAttribute(
+      'href',
+      'https://github.com/hectordev4/portfolio',
+    );
+    expect(within(portfolio).getByRole('list', { name: 'Portfolio stack' })).toHaveTextContent('React 19');
+  });
+
+  it('uses the Spanish captures on the Spanish page', () => {
+    renderIn('es');
+    const portfolio = screen.getByRole('article', { name: 'Este portfolio' });
+    expect(within(portfolio).getByRole('img', { name: /portfolio en escritorio/ })).toHaveAttribute(
+      'src',
+      expect.stringContaining('portfolio-desktop-es'),
+    );
+  });
+});

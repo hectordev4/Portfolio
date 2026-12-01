@@ -22,3 +22,15 @@ export type Project = {
 };
 
 export type SideProject = { name: string; text: string; href: string };
+
+/** A smaller write-up with captures: what it is, its stack and one link. */
+export type CaseStudy = {
+  slug: string;
+  name: string;
+  meta: string;
+  summary: string;
+  stackLabel: string;
+  stack: readonly string[];
+  link: ProjectLink;
+  media: { desktop: string; phone: string };
+};
