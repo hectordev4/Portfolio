@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useChannels } from '@/core/channels';
+import { createWheelSwipe } from './wheelSwipe';
 
 const SWIPE_MIN = 60;
 
@@ -12,7 +13,8 @@ function typingIn(target: EventTarget | null): boolean {
 
 /**
  * Arrow keys and the TV-remote ChannelUp / ChannelDown keys change channel; so does a horizontal
- * swipe, unless it starts inside something that scrolls sideways (data-swipe-ignore).
+ * swipe on a touch screen or with two fingers on a trackpad, unless it starts inside something that
+ * scrolls sideways.
  */
 export function useChannelControls() {
   const { step } = useChannels();
@@ -39,11 +41,16 @@ export function useChannelControls() {
       if (Math.abs(dx) >= SWIPE_MIN && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
     };
 
+    const wheel = createWheelSwipe(step);
+
     window.addEventListener('keydown', onKey);
+    window.addEventListener('wheel', wheel.onWheel, { passive: true });
     window.addEventListener('touchstart', onStart, { passive: true });
     window.addEventListener('touchend', onEnd, { passive: true });
     return () => {
       window.removeEventListener('keydown', onKey);
+      window.removeEventListener('wheel', wheel.onWheel);
+      wheel.dispose();
       window.removeEventListener('touchstart', onStart);
       window.removeEventListener('touchend', onEnd);
     };
