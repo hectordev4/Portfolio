@@ -92,6 +92,7 @@ To update a CV, replace `public/cv/hector-valverde-cv-es.pdf` or `-en.pdf`.
 - Phones: the remote moves to the top (guide and channel display only); two discreet side arrows change channel
 - The channel guide only lists the channels, as rows to tap with a pulsing hint; no more typing or commands. On phones, Home grows so the whole guide shows
 - Footer with "Contact me" on every channel (and under the desktop remote); the site's email is now contact@hectorvalverde.dev
+- The CV PDFs carry the new email
 
 ### 0.1.0
 - Rebuilt in React + TypeScript with feature folders, Tailwind 4 and Vitest
