@@ -105,7 +105,7 @@ export function Footer({ variant = 'page' }: { variant?: 'page' | 'sidebar' }) {
   }
 
   return (
-    <footer className="border-t border-slate-line/60 px-5 pt-8 pb-28 font-mono text-xs text-ink-muted sm:px-8">
+    <footer className="border-t border-slate-line/60 px-5 pt-8 pb-[calc(1.5rem+env(safe-area-inset-bottom))] font-mono text-xs text-ink-muted sm:px-8">
       <div className="mx-auto flex max-w-6xl flex-col gap-2 sm:flex-row sm:justify-between">
         <p>
           © {new Date().getFullYear()} {PROFILE.name}

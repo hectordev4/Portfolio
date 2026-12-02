@@ -21,7 +21,7 @@ The whole site is an old TV: the home screen uses the CRT effect from [tvScreenF
 - **Contact**: email with mailto and copy-to-clipboard, LinkedIn, GitHub
 - **Footer**: on desktop, the copyright and credits sit at the foot of the sidebar under the remote, with a line above; on phones, under every channel except home
 - **CV download**: the Full-Stack CV as a PDF in the page's language (Spanish or English), from the hero, the Contact channel and the guide's `cv` command. The PDFs are exported from the Figma CVs with a text layer, so their text can be searched and copied
-- **Channel controls**: on desktop, a tall version of the wooden remote (IR window and `.hectordev4` mark, an analog ES / EN slide switch, channel display, one charcoal push switch per channel with the one on air pressed and lit green, and small black keys with the white GitHub, LinkedIn and email logos; no back / forward arrows, every channel has its own switch); on phones, a slim remote in dark Indian rosewood with a 2 px brushed-aluminium edge: the guide (a square with three carved lines), a small display with the channel, then channel back (<) and channel forward (>); phones that can buzz on each press. Arrow keys, the TV-remote ChannelUp / ChannelDown keys, a sideways swipe on a touch screen and a two-finger sideways swipe on a trackpad also change channel (one channel per swipe, momentum included; anything that scrolls sideways, like the Design steps, keeps its own scroll, and the browser's swipe-to-go-back is turned off so it doesn't fight it; visited channels stay in the page, hidden, so a second swipe works without moving the pointer); an on-screen label shows "CH 01 PROJECTS" for a moment after each switch
+- **Channel controls**: on desktop, a tall version of the wooden remote (IR window and `.hectordev4` mark, an analog ES / EN slide switch, channel display, one charcoal push switch per channel with the one on air pressed and lit green, and small black keys with the white GitHub, LinkedIn and email logos; no back / forward arrows, every channel has its own switch); on phones, a slim remote across the top in dark Indian rosewood with a 2 px brushed-aluminium edge: the guide (a square with three carved lines, the channel list opens below) and a display with the current channel; two discreet white arrows on the side edges (50 px wide to tap, at mid-height) change channel with the same slide; phones that can buzz on each press. Arrow keys, the TV-remote ChannelUp / ChannelDown keys, a sideways swipe on a touch screen and a two-finger sideways swipe on a trackpad also change channel (one channel per swipe, momentum included; anything that scrolls sideways, like the Design steps, keeps its own scroll, and the browser's swipe-to-go-back is turned off so it doesn't fight it; visited channels stay in the page, hidden, so a second swipe works without moving the pointer); an on-screen label shows "CH 01 PROJECTS" for a moment after each switch
 - **Accessible**: one h1, labelled sections, skip link, visible focus, 44–56 px touch targets, the new channel announced and focused, every animation off with `prefers-reduced-motion`
 - **hectordev4 once per screen**: the handle links to GitHub, inside the TV on home and top right on desktop everywhere else
 - **No third-party requests**: fonts self-hosted with Fontsource, icons as inline SVG
@@ -61,7 +61,7 @@ src/
     experience/   education and work timelines
     skills/       mixing desk: faders, VU meters, soft skills
     contact/      contact card and footer
-    nav/          channel tree (desktop), wooden remote (phones), keys, swipe, on-screen label
+    nav/          wooden remotes (desktop sidebar, phone top bar), side arrows, keys, swipes, on-screen label
   shared/         pieces used by several features (profile data, icons, Section, Tag, CvLink)
   styles/         global CSS and theme tokens
 ```
@@ -88,6 +88,9 @@ Static site on **Cloudflare Workers** (static assets, no Worker script). `wrangl
 To update a CV, replace `public/cv/hector-valverde-cv-es.pdf` or `-en.pdf`.
 
 ## Changelog
+### Unreleased
+- Phones: the remote moves to the top (guide and channel display only); two discreet side arrows change channel
+
 ### 0.1.0
 - Rebuilt in React + TypeScript with feature folders, Tailwind 4 and Vitest
 - The site as a TV: every section a channel with its own address; every switch slides the page in about the time of a swipe, leaving or returning to home adds a burst of static, and the screen switches on every time home appears

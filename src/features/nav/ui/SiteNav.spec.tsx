@@ -52,12 +52,15 @@ describe('SiteNav', () => {
     ).toEqual(['Language: English. Switch to español']);
   });
 
-  it('changes channel with the wooden remote and opens the guide', async () => {
+  it('changes channel with the side arrows and opens the guide from the remote', async () => {
     renderAt('#/projects', 'en');
-    const remote = screen.getByTestId('remote');
-    await userEvent.click(within(remote).getByRole('button', { name: 'Next channel' }));
+    const arrows = screen.getByTestId('side-arrows');
+    await userEvent.click(within(arrows).getByRole('button', { name: 'Next channel' }));
     expect(window.location.hash).toBe('#/experience');
+    await userEvent.click(within(arrows).getByRole('button', { name: 'Previous channel' }));
+    expect(window.location.hash).toBe('#/projects');
 
+    const remote = screen.getByTestId('remote');
     await userEvent.click(within(remote).getByRole('button', { name: /channel guide/i }));
     const guide = screen.getByRole('list', { name: 'Channel guide' });
     expect(within(guide).getAllByRole('link')).toHaveLength(ids.length);
@@ -90,13 +93,14 @@ describe('SiteNav', () => {
 });
 
 describe('RemoteControl', () => {
-  it('puts the guide first, then channel back (<) and channel forward (>)', () => {
+  it('sits at the top with only the guide button and the display', () => {
     renderAt('#/projects', 'en');
     const remote = screen.getByTestId('remote');
+    expect(remote.closest('nav')).toHaveClass('top-0');
     const names = within(remote)
       .getAllByRole('button')
       .map((b) => b.getAttribute('aria-label'));
-    expect(names).toEqual(['Channel guide: CH 01 Projects', 'Previous channel', 'Next channel']);
+    expect(names).toEqual(['Channel guide: CH 01 Projects']);
   });
 
   it('shows the current channel on its display', () => {
@@ -109,7 +113,7 @@ describe('RemoteControl', () => {
     Object.defineProperty(navigator, 'vibrate', { value: vibrate, configurable: true });
     renderAt('#/projects', 'en');
     await userEvent.click(
-      within(screen.getByTestId('remote')).getByRole('button', { name: 'Previous channel' }),
+      within(screen.getByTestId('side-arrows')).getByRole('button', { name: 'Previous channel' }),
     );
     expect(vibrate).toHaveBeenCalled();
     expect(window.location.hash).toBe('#/');

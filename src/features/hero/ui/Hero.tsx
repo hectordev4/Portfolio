@@ -18,7 +18,7 @@ export function Hero() {
   return (
     <header
       id="home"
-      className="p-3 [--home-h:calc(100svh-1.5rem-66px-env(safe-area-inset-bottom))] lg:p-6 lg:[--home-h:calc(100svh-3rem)]"
+      className="p-3 [--home-h:calc(100svh-5.25rem-env(safe-area-inset-top))] lg:p-6 lg:[--home-h:calc(100svh-3rem)]"
     >
       {/* The whole home fits the window: the TV is exactly the screen's height and everything inside shrinks with it */}
       <TvScreen powerOn className="h-(--home-h) min-h-(--home-h)">

@@ -32,7 +32,7 @@ export function ChannelOsd({ t }: { t: NavContent }) {
       <p
         key={current}
         aria-hidden="true"
-        className="crt-osd crt-glow pointer-events-none fixed top-4 left-4 z-50 font-mono text-2xl text-phosphor lg:hidden"
+        className="crt-osd crt-glow pointer-events-none fixed top-[calc(4.5rem+env(safe-area-inset-top))] left-4 z-50 font-mono text-2xl text-phosphor lg:hidden"
       >
         CH {channelNumber(current, ids)}
       </p>

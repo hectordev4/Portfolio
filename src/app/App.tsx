@@ -42,7 +42,11 @@ export function App() {
           Skip to content
         </a>
         <SiteNav />
-        <main id="content" tabIndex={-1} className="outline-none lg:pl-60">
+        <main
+          id="content"
+          tabIndex={-1}
+          className="pt-[calc(3.75rem+env(safe-area-inset-top))] outline-none lg:pt-0 lg:pl-60"
+        >
           <ChannelDeck render={renderChannel} />
         </main>
         <PageFooter />

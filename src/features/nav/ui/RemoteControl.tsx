@@ -2,15 +2,15 @@ import { useEffect, useRef, useState } from 'react';
 import { channelNumber, hashFor, useChannels } from '@/core/channels';
 import type { NavContent } from '../data/nav.content';
 import { ALUMINIUM, CARVED, GRAIN, ROSEWOOD, tap } from './remoteFinish';
-import { CarvedLines, Knob } from './RemoteParts';
+import { CarvedLines } from './RemoteParts';
 
 /**
- * Phone controls: a slim Indian-rosewood panel with a brushed-aluminium edge. From the left: the
- * guide (a square with three carved lines), a small display with the channel, channel back (<) and
- * channel forward (>).
+ * Phone controls: a slim Indian-rosewood bar across the top with a brushed-aluminium edge: the guide
+ * (a square with three carved lines) and a display with the channel. Changing channel is done with
+ * the side arrows or a swipe; the guide opens below the bar.
  */
 export function RemoteControl({ t }: { t: NavContent }) {
-  const { ids, current, step } = useChannels();
+  const { ids, current } = useChannels();
   const [open, setOpen] = useState(false);
   const panel = useRef<HTMLUListElement>(null);
 
@@ -25,37 +25,14 @@ export function RemoteControl({ t }: { t: NavContent }) {
   const number = channelNumber(current, ids);
 
   return (
-    <nav aria-label={t.label} className="fixed inset-x-0 bottom-0 z-40 lg:hidden">
-      {open && (
-        <ul
-          id="channel-guide"
-          ref={panel}
-          aria-label={t.guide}
-          className="mx-3 mb-2 rounded-2xl border border-slate-line bg-night/95 px-2 py-2 shadow-[0_10px_40px_-10px_rgb(0_0_0/0.9)] backdrop-blur-md"
-        >
-          {ids.map((id) => (
-            <li key={id}>
-              <a
-                href={hashFor(id)}
-                onClick={() => setOpen(false)}
-                aria-current={current === id ? 'page' : undefined}
-                className="flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm text-ink/90 aria-[current]:bg-phosphor/10 aria-[current]:text-phosphor"
-              >
-                <span className="font-mono text-xs text-violet-soft">CH {channelNumber(id, ids)}</span>
-                {t.channels[id]}
-              </a>
-            </li>
-          ))}
-        </ul>
-      )}
-
-      {/* brushed-aluminium edge: 2 px on the top and the sides */}
+    <nav aria-label={t.label} className="fixed inset-x-0 top-0 z-40 lg:hidden">
+      {/* brushed-aluminium edge: 2 px on the bottom and the sides */}
       <div
-        className={`rounded-t-[14px] ${ALUMINIUM} px-[2px] pt-[2px] shadow-[0_-10px_24px_-10px_rgb(0_0_0/0.8)]`}
+        className={`rounded-b-[14px] ${ALUMINIUM} px-[2px] pb-[2px] shadow-[0_10px_24px_-10px_rgb(0_0_0/0.8)]`}
       >
         <div
           data-testid="remote"
-          className={`relative flex items-center gap-3 overflow-hidden rounded-t-xl ${ROSEWOOD} px-4 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))]`}
+          className={`relative flex items-center gap-3 overflow-hidden rounded-b-xl ${ROSEWOOD} px-4 pt-[calc(0.5rem+env(safe-area-inset-top))] pb-2`}
         >
           {/* rosewood grain */}
           <div aria-hidden="true" className={GRAIN} />
@@ -82,26 +59,30 @@ export function RemoteControl({ t }: { t: NavContent }) {
               CH {number} · {t.channels[current]}
             </span>
           </p>
-          <div className="relative flex gap-2">
-            <Knob
-              label={t.previous}
-              way="back"
-              onPress={() => {
-                setOpen(false);
-                step(-1);
-              }}
-            />
-            <Knob
-              label={t.next}
-              way="forward"
-              onPress={() => {
-                setOpen(false);
-                step(1);
-              }}
-            />
-          </div>
         </div>
       </div>
+      {open && (
+        <ul
+          id="channel-guide"
+          ref={panel}
+          aria-label={t.guide}
+          className="mx-3 mt-2 rounded-2xl border border-slate-line bg-night/95 px-2 py-2 shadow-[0_10px_40px_-10px_rgb(0_0_0/0.9)] backdrop-blur-md"
+        >
+          {ids.map((id) => (
+            <li key={id}>
+              <a
+                href={hashFor(id)}
+                onClick={() => setOpen(false)}
+                aria-current={current === id ? 'page' : undefined}
+                className="flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm text-ink/90 aria-[current]:bg-phosphor/10 aria-[current]:text-phosphor"
+              >
+                <span className="font-mono text-xs text-violet-soft">CH {channelNumber(id, ids)}</span>
+                {t.channels[id]}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
     </nav>
   );
 }
