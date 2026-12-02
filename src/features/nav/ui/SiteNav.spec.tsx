@@ -31,7 +31,7 @@ describe('SiteNav', () => {
       '#/contact',
       'https://github.com/hectordev4',
       'https://www.linkedin.com/in/hector-valverde',
-      'mailto:hectordev4.services@gmail.com',
+      'mailto:contact@hectorvalverde.dev',
     ]);
     expect(within(remote).getByRole('link', { name: '01 Proyectos' })).toHaveAttribute(
       'aria-current',
