@@ -139,7 +139,7 @@ export const projectsContent: Localized<ProjectsContent> = {
       media: {
         desktop:
           'El portfolio en escritorio: el mando de madera a la izquierda y el canal Skills con sus faders',
-        phone: 'El portfolio en el móvil: la pantalla de inicio como una tele, con el mando abajo',
+        phone: 'El portfolio en el móvil: el mando arriba y la pantalla de inicio como una tele',
       },
     },
     highlightsTitle: 'Lo más destacado',
@@ -247,7 +247,7 @@ export const projectsContent: Localized<ProjectsContent> = {
       media: {
         desktop:
           'The portfolio on desktop: the wooden remote on the left and the Skills channel with its faders',
-        phone: 'The portfolio on a phone: the home screen as a TV, with the remote at the bottom',
+        phone: 'The portfolio on a phone: the remote at the top and the home screen as a TV',
       },
     },
     highlightsTitle: 'Highlights',
