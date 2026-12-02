@@ -97,6 +97,12 @@ export function Footer({ variant = 'page' }: { variant?: 'page' | 'sidebar' }) {
     return (
       <footer className="mx-5 border-t border-slate-line/70 pt-3 pb-4 font-mono text-[10px] leading-relaxed text-ink-muted">
         <p>
+          {t.contactMe}:{' '}
+          <a href={`mailto:${PROFILE.email}`} className="text-phosphor hover:underline">
+            {PROFILE.email}
+          </a>
+        </p>
+        <p className="mt-1">
           © {new Date().getFullYear()} {PROFILE.name}
         </p>
         <p className="mt-1">{credit}</p>
@@ -105,8 +111,17 @@ export function Footer({ variant = 'page' }: { variant?: 'page' | 'sidebar' }) {
   }
 
   return (
-    <footer className="border-t border-slate-line/60 px-5 pt-8 pb-28 font-mono text-xs text-ink-muted sm:px-8">
-      <div className="mx-auto flex max-w-6xl flex-col gap-2 sm:flex-row sm:justify-between">
+    <footer className="mt-6 border-t border-slate-line/60 px-5 pt-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] font-mono text-xs text-ink-muted sm:px-8">
+      <div className="mx-auto flex max-w-6xl flex-col gap-3">
+        <p>
+          {t.contactMe}:{' '}
+          <a
+            href={`mailto:${PROFILE.email}`}
+            className="inline-flex min-h-11 items-center text-phosphor hover:underline"
+          >
+            {PROFILE.email}
+          </a>
+        </p>
         <p>
           © {new Date().getFullYear()} {PROFILE.name}
         </p>

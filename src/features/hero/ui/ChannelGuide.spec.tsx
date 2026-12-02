@@ -26,30 +26,19 @@ describe('ChannelGuide', () => {
     expect(window.location.hash).toBe('#/skills');
   });
 
-  it('tunes in to what is typed', async () => {
-    setup();
-    await userEvent.type(screen.getByLabelText('Type a channel or a command'), 'contacto{Enter}');
-    expect(window.location.hash).toBe('#/contact');
-    expect(screen.getByText(/tuning to CH 04 Contact/)).toBeInTheDocument();
-  });
-
-  it('answers help and unknown commands, and clears', async () => {
-    setup();
-    const input = screen.getByLabelText('Type a channel or a command');
-    await userEvent.type(input, 'help{Enter}');
-    expect(screen.getByText(/clear → clear the screen/)).toBeInTheDocument();
-    await userEvent.type(input, 'hack{Enter}');
-    expect(screen.getByText('command not found: hack · try "help"')).toBeInTheDocument();
-    await userEvent.type(input, 'clear{Enter}');
-    expect(screen.queryByText(/command not found/)).not.toBeInTheDocument();
-    expect(window.location.hash).toBe('#/');
-  });
-
-  it('keeps the prompt outside the scrolling list, so it is always there to type in', () => {
+  it('has no prompt to type in: the hint asks to tap a channel', () => {
     setup();
     const guide = screen.getByRole('region', { name: 'channel guide' });
-    const list = guide.querySelector('.overflow-y-auto');
-    expect(list).toContainElement(within(guide).getAllByRole('button')[0] ?? null);
-    expect(list).not.toContainElement(within(guide).getByRole('textbox'));
+    expect(within(guide).queryByRole('textbox')).not.toBeInTheDocument();
+    expect(guide).toHaveTextContent('Tap a channel to see more!');
+  });
+
+  it('shows every channel as a row to tap, with a chevron', () => {
+    setup();
+    const rows = within(screen.getByRole('region', { name: 'channel guide' })).getAllByRole('button');
+    for (const row of rows) {
+      expect(row).toHaveClass('min-h-11');
+      expect(row).toHaveTextContent('›');
+    }
   });
 });

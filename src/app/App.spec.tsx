@@ -1,4 +1,4 @@
-import { act, render, screen } from '@testing-library/react';
+import { act, render, screen, within } from '@testing-library/react';
 import { App } from './App';
 import { CHANNEL_IDS } from './channels';
 
@@ -28,20 +28,28 @@ describe('App', () => {
     );
   });
 
-  it('keeps home free of the page footer; the copyright lives in the sidebar', () => {
+  it('closes every channel with the footer (phones) and keeps one in the sidebar (desktop)', () => {
     render(<App />);
     const footers = screen.getAllByRole('contentinfo');
-    expect(footers).toHaveLength(1);
-    expect(footers[0]?.parentElement).toHaveClass('lg:block');
-    expect(footers[0]).toHaveTextContent(/© \d{4} Hector Valverde Cana/);
-  });
-
-  it('adds the page footer under the other channels, for phones', () => {
-    render(<App />);
+    expect(footers).toHaveLength(2);
+    expect(footers[0]?.parentElement).toHaveClass('lg:hidden');
+    expect(footers[1]?.parentElement).toHaveClass('lg:block');
     act(() => {
       window.location.hash = '#/about';
       window.dispatchEvent(new HashChangeEvent('hashchange'));
     });
     expect(screen.getAllByRole('contentinfo')).toHaveLength(2);
+  });
+
+  it('puts a contact line, the copyright and the credits in both footers', () => {
+    render(<App />);
+    for (const footer of screen.getAllByRole('contentinfo')) {
+      expect(within(footer).getByRole('link', { name: 'contact@hectorvalverde.dev' })).toHaveAttribute(
+        'href',
+        'mailto:contact@hectorvalverde.dev',
+      );
+      expect(footer).toHaveTextContent(/© \d{4} Hector Valverde Cana/);
+      expect(within(footer).getByRole('link', { name: 'tvScreenFX' })).toBeInTheDocument();
+    }
   });
 });

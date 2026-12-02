@@ -14,7 +14,7 @@ describe('Contact', () => {
 
     await user.click(screen.getByRole('button', { name: /copy email/i }));
 
-    expect(await navigator.clipboard.readText()).toBe('hectordev4.services@gmail.com');
+    expect(await navigator.clipboard.readText()).toBe('contact@hectorvalverde.dev');
     expect(screen.getByRole('button', { name: /copied/i })).toBeInTheDocument();
   });
 
@@ -26,7 +26,7 @@ describe('Contact', () => {
     );
     expect(screen.getByRole('link', { name: /escríbeme un email/i })).toHaveAttribute(
       'href',
-      'mailto:hectordev4.services@gmail.com',
+      'mailto:contact@hectorvalverde.dev',
     );
   });
 });
