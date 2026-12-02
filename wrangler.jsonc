@@ -1,0 +1,11 @@
+// Cloudflare Workers with static assets: the built site in dist/ is served as-is, no Worker script.
+// Deploy: npm run deploy (or Workers Builds: build "npm run build", deploy "npx wrangler deploy").
+{
+  "name": "hectordev4-portfolio",
+  "compatibility_date": "2026-12-02",
+  "assets": {
+    "directory": "./dist/",
+    // Any unknown path answers with index.html (200); channels live in the hash (#/projects)
+    "not_found_handling": "single-page-application"
+  }
+}

@@ -38,6 +38,7 @@ The whole site is an old TV: the home screen uses the CRT effect from [tvScreenF
 |---|---|
 | `npm run dev` | Dev server |
 | `npm run build` | Type-check, then production build in `dist/` |
+| `npm run deploy` | Build, then deploy `dist/` to Cloudflare with Wrangler (`npx wrangler login` first) |
 | `npm run typecheck` | Type-check only |
 | `npm test` | Unit tests (Vitest) |
 | `npm run lint` | ESLint |
@@ -73,9 +74,16 @@ Text lives in `src/features/*/data/*.content.ts`, written once in Spanish (`es`)
 Lavrel captures live in `src/features/projects/assets/` (WebP); replace the files to update them. Their descriptions (alt text) are in `projects.content.ts`.
 
 ## Deploy
-Static site: `npm run build` and serve `dist/`. On Vercel, import the repository; the Vite preset needs no settings.
+Static site on **Cloudflare Workers** (static assets, no Worker script). `wrangler.jsonc` points Cloudflare at `dist/` and answers any unknown path with `index.html`; channels live in the hash (`#/projects`), so every page is served from `/`.
 
-Set `VITE_SITE_URL` to the site's public address (for example `https://hectordev4.vercel.app`, no trailing slash) in Vercel's environment variables: LinkedIn and other sites need an absolute address for the share image. Without it the image path stays relative.
+**From GitHub (Workers Builds):** in the Cloudflare dashboard, Workers & Pages → Create → Import a repository → `hectordev4/portfolio`, production branch `main`.
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy` (the default)
+- Build variable: `VITE_SITE_URL` = the site's public address, for example `https://hectordev4-portfolio.<your-subdomain>.workers.dev` (no trailing slash)
+
+**From your machine:** `npx wrangler login` once, then `VITE_SITE_URL=https://… npm run deploy`.
+
+`VITE_SITE_URL` is read when the site is built, so it goes in the build variables, not in the Worker's runtime variables: LinkedIn and other sites need an absolute address for the share image. Without it the image path stays relative.
 
 To update a CV, replace `public/cv/hector-valverde-cv-es.pdf` or `-en.pdf`.
 
