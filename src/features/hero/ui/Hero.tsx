@@ -16,13 +16,10 @@ export function Hero() {
   const t = useLocalized(heroContent);
 
   return (
-    <header
-      id="home"
-      className="p-3 [--home-h:calc(100svh-1.5rem-66px-env(safe-area-inset-bottom))] lg:p-6 lg:[--home-h:calc(100svh-3rem)]"
-    >
-      {/* The whole home fits the window: the TV is exactly the screen's height and everything inside shrinks with it */}
-      <TvScreen powerOn className="h-(--home-h) min-h-(--home-h)">
-        <div className="flex h-(--home-h) flex-col px-5 pt-4 pb-3 sm:px-8 lg:px-14 lg:py-[clamp(1rem,4vh,2.5rem)]">
+    <header id="home" className="p-3 lg:p-6 lg:[--home-h:calc(100svh-3rem)]">
+      {/* Desktop: the TV is exactly the window's height and everything inside shrinks with it. Phones: it grows so the whole guide shows */}
+      <TvScreen powerOn className="lg:h-(--home-h) lg:min-h-(--home-h)">
+        <div className="flex flex-col px-5 pt-4 pb-4 lg:h-(--home-h) sm:px-8 lg:px-14 lg:py-[clamp(1rem,4vh,2.5rem)]">
           <div className="flex shrink-0 items-center justify-between gap-4">
             <a
               href={PROFILE.github}
@@ -103,7 +100,7 @@ export function Hero() {
               </div>
             </div>
 
-            <ChannelGuide className="min-h-[7.5rem] lg:max-h-full" />
+            <ChannelGuide className="lg:max-h-full lg:min-h-[7.5rem]" />
           </div>
 
           <a

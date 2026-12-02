@@ -146,3 +146,29 @@
     animation: none;
   }
 }
+
+/* Channel guide on phones: a touch point that pulses, so the channels read as tappable */
+.tap-hint::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--color-phosphor);
+  animation: tap-ping 1.6s ease-out infinite;
+}
+@keyframes tap-ping {
+  from {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tap-hint::after {
+    animation: none;
+    opacity: 0.6;
+  }
+}

@@ -9,6 +9,7 @@ export type ContactContent = {
   copied: string;
   footer: string;
   effectCredit: string;
+  contactMe: string;
 };
 
 export const contactContent: Localized<ContactContent> = {
@@ -22,6 +23,7 @@ export const contactContent: Localized<ContactContent> = {
     copied: 'Copiado',
     footer: 'Hecho con React, TypeScript y Tailwind.',
     effectCredit: 'Efecto CRT:',
+    contactMe: 'Contáctame',
   },
   en: {
     kicker: 'contact',
@@ -33,5 +35,6 @@ export const contactContent: Localized<ContactContent> = {
     copied: 'Copied',
     footer: 'Built with React, TypeScript and Tailwind.',
     effectCredit: 'CRT effect:',
+    contactMe: 'Contact me',
   },
 };

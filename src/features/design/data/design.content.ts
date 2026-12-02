@@ -132,8 +132,8 @@ export const designContent: Localized<DesignContent> = {
             ...built(img.builtPhone, 'es'),
             step: '03 · Móvil',
             caption:
-              'En el móvil la portada cabe en la pantalla y el mando queda abajo, al alcance del pulgar.',
-            alt: 'El portfolio en el móvil: la portada como una tele y el mando de madera abajo',
+              'En el móvil el mando va arriba y dos flechas a los lados cambian de canal; la guía muestra todos los canales.',
+            alt: 'El portfolio en el móvil: el mando de madera arriba, la portada como una tele y las flechas a los lados',
           },
         ],
       },
@@ -223,8 +223,9 @@ export const designContent: Localized<DesignContent> = {
           {
             ...built(img.builtPhone, 'en'),
             step: '03 · Phone',
-            caption: 'On a phone the home screen fits and the remote sits at the bottom, under your thumb.',
-            alt: 'The portfolio on a phone: the home screen as a TV and the wooden remote at the bottom',
+            caption:
+              'On a phone the remote sits at the top and two arrows on the sides change channel; the guide shows every channel.',
+            alt: 'The portfolio on a phone: the wooden remote at the top, the home screen as a TV and the arrows on the sides',
           },
         ],
       },

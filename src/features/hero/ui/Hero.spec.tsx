@@ -30,7 +30,7 @@ describe('Hero', () => {
     expect(screen.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('rel', 'noreferrer');
     expect(screen.getByRole('link', { name: 'Email' })).toHaveAttribute(
       'href',
-      'mailto:hectordev4.services@gmail.com',
+      'mailto:contact@hectorvalverde.dev',
     );
   });
 
